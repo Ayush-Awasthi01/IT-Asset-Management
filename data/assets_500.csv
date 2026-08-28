@@ -1,0 +1,501 @@
+Asset ID,Asset Type,Assigned To,Department,Acquisition Date,Warranty Expiry Date,Status,Risk Level,Maintenance Cost,License Expiry Date,Vendor Name,Location,Compliance Status
+A0001,Scanner,Esha Srivastava,Administration,08/18/20,08/18/23,Assigned,Low,,06/15/26,Cisco,Delhi,Compliant
+A0002,Access Point,Pallavi Arora,Marketing,08/31/22,,Assigned,Medium,8969.15,03/08/28,Samsung,Indore,At Risk
+A0003,Laptop,Kriti Srivastava,Sales,09/13/22,09/12/27,Assigned,Medium,5494.49,03/28/27,Samsung,Pune,Compliant
+A0004,IP Phone,Kriti Patel,Security,12/28/23,,Assigned,Medium,892.98,,Fortinet,Pune,Compliant
+A0005,Desktop,Riya Chauhan,Editorial,02/06/23,02/05/27,Assigned,High,6728.38,,Dell,Chandigarh,Compliant
+A0006,Desktop,Abhishek Joshi,Sales,04/23/25,,Assigned,Medium,12700.97,,Ubiquiti,Noida,Compliant
+A0007,Barcode Scanner,,IT,02/19/22,02/18/27,Available,Low,2874.6,08/23/26,Epson,Ahmedabad,Compliant
+A0008,NAS,Parth Das,Marketing,11/08/18,11/07/20,Under Review,High,30134.53,,HP,Patna,Pending Review
+A0009,Thin Client,Abhishek Joshi,Marketing,09/04/23,09/03/24,In Maintenance,Critical,,09/30/28,Fortinet,Mumbai,Pending Review
+A0010,Access Point,Rahul Khan,HR,11/27/24,11/26/29,Decommissioned,Medium,11099.88,08/10/28,Microsoft,Delhi,Compliant
+A0011,Scanner,Simran Chauhan,Security,11/04/24,11/04/27,Available,Low,2836.61,,Canon,Chennai,At Risk
+A0012,Biometric Device,,Engineering,10/18/23,10/17/24,Retired,Low,8550.06,,Ubiquiti,Gurugram,Compliant
+A0013,Laptop,Lakshya Roy,Operations,10/04/25,10/03/30,Assigned,Medium,8118.67,02/07/29,Fortinet,Chennai,Compliant
+A0014,Tablet,Hemant Nair,Editorial,02/28/20,02/26/25,Assigned,Low,,11/14/29,APC,Remote,Compliant
+A0015,Tablet,,Operations,01/18/22,01/18/23,Retired,Medium,14627.28,09/17/26,Acer,Indore,Compliant
+A0016,Monitor,Deepak Sharma,Production,04/07/23,04/06/26,Assigned,High,,,Apple,Delhi,Compliant
+A0017,NAS,Bharat Sinha,Administration,09/12/25,,Assigned,Critical,12374.65,,Synology,Varanasi,Non-Compliant
+A0018,Biometric Device,,Procurement,11/11/23,11/10/27,Decommissioned,Low,6718.03,,Apple,Bengaluru,Compliant
+A0019,Switch,Diksha Agarwal,Editorial,09/09/20,09/09/21,In Maintenance,Medium,21147.08,,Epson,Kolkata,Compliant
+A0020,IP Phone,Sneha Joshi,Operations,01/04/25,01/04/27,In Maintenance,High,9890.7,,Lenovo,Kanpur,At Risk
+A0021,Router,Sonal Roy,Customer Support,05/20/24,05/19/28,Assigned,High,17793.61,,Synology,Indore,Pending Review
+A0022,IP Phone,Neeraj Awasthi,Operations,03/28/26,03/27/29,In Maintenance,Medium,,,Dell,Chennai,At Risk
+A0023,Barcode Scanner,,Finance,10/27/23,10/26/26,Decommissioned,Medium,9704.38,,Ubiquiti,Patna,Pending Review
+A0024,Access Point,Muskan Patel,Sales,10/21/19,10/20/23,Assigned,Medium,12296.71,,Canon,Chennai,Compliant
+A0025,Projector,Lakshya Roy,Operations,10/09/23,10/08/24,Under Review,High,8025.21,,Brother,Remote,Pending Review
+A0026,MacBook,,Accounts,12/29/20,12/29/23,Available,Medium,918.61,12/01/29,ASUS,Kolkata,At Risk
+A0027,Thin Client,,Finance,04/10/19,04/09/20,Available,Medium,10890.75,11/12/26,Ubiquiti,Indore,Compliant
+A0028,Firewall,,Administration,09/21/24,09/21/26,Available,Low,69080.93,07/20/27,IBM,Lucknow,At Risk
+A0029,Tablet,Manish Shukla,Engineering,07/03/24,07/02/28,Assigned,Medium,5504.3,07/03/28,Fortinet,Jaipur,Compliant
+A0030,Switch,Vansh Verma,Engineering,08/14/20,08/13/24,Assigned,High,21598.99,,Acer,Indore,Compliant
+A0031,Desktop,,HR,02/16/19,02/15/23,Available,Low,919.47,,Acer,Delhi,At Risk
+A0032,MacBook,Sahil Patel,Customer Support,12/27/24,12/27/25,Under Review,Critical,6010.14,10/13/29,Ubiquiti,Chandigarh,Pending Review
+A0033,Desktop,Bharat Sinha,Procurement,09/04/25,09/04/27,Assigned,Medium,11573.29,06/07/28,ASUS,Kolkata,Compliant
+A0034,Laptop,Jatin Mehta,Finance,04/16/21,04/15/25,Assigned,Medium,10533.96,,Lenovo,Remote,Compliant
+A0035,NAS,Aarav Verma,Procurement,07/16/24,07/15/28,In Maintenance,High,2805.42,07/30/28,Synology,Pune,Compliant
+A0036,Printer,Manish Shukla,Administration,05/10/21,05/09/25,Under Review,Critical,7344.56,,Apple,Hyderabad,At Risk
+A0037,NAS,Rajat Bansal,Procurement,11/04/25,11/03/29,Assigned,Medium,24788.48,,Ubiquiti,Kolkata,Compliant
+A0038,Firewall,,Procurement,02/18/20,02/17/22,Decommissioned,Medium,28169.97,07/09/29,Brother,Mumbai,Compliant
+A0039,Printer,Sonal Roy,Security,08/29/22,08/28/24,Assigned,High,20183.23,01/20/28,Ubiquiti,Kolkata,Compliant
+A0040,Projector,Gaurav Mishra,Customer Support,07/31/19,07/30/21,Assigned,High,17443.59,10/13/29,Lenovo,Prayagraj,Compliant
+A0041,Laptop,,Editorial,07/18/25,07/17/28,Available,Low,2663.55,07/31/29,Synology,Jaipur,Compliant
+A0042,Biometric Device,Vansh Sen,IT,03/17/23,03/16/26,In Maintenance,Low,,,Ubiquiti,Noida,Compliant
+A0043,Monitor,,IT,02/02/23,02/01/28,Retired,Medium,1813.44,,Ubiquiti,Remote,Compliant
+A0044,Access Point,Aman Awasthi,Editorial,06/08/20,06/08/22,Assigned,High,5826.36,07/23/26,Brother,Kanpur,Pending Review
+A0045,NAS,Raj Das,Editorial,02/06/23,,Assigned,Low,34060.53,,Acer,Ahmedabad,Compliant
+A0046,Switch,,Operations,07/29/24,07/29/26,Retired,Low,,,Acer,Mumbai,Compliant
+A0047,Thin Client,,Editorial,04/16/18,,Decommissioned,Medium,728.83,05/03/27,HPE,Bhopal,Compliant
+A0048,Monitor,Jaya Reddy,Engineering,01/22/22,01/22/23,Assigned,Medium,,,APC,Kolkata,Non-Compliant
+A0049,IP Phone,Raj Rathore,Accounts,05/16/23,05/15/27,Under Review,High,13690.66,,Canon,Remote,Non-Compliant
+A0050,Server,Kriti Patel,Operations,02/06/25,02/06/28,Assigned,Medium,36760.08,05/08/29,Apple,Chandigarh,Compliant
+A0051,Switch,,Marketing,10/20/21,10/19/25,Available,Low,10406.92,07/14/26,Ubiquiti,Delhi,Pending Review
+A0052,Printer,Neeraj Awasthi,Production,01/31/19,01/30/22,Assigned,High,,02/13/29,Canon,Noida,Pending Review
+A0053,Access Point,Amisha Tiwari,Sales,02/01/26,,Retired,Low,2002.21,,Ubiquiti,Hyderabad,Compliant
+A0054,Monitor,,Sales,07/21/26,07/20/28,Retired,Low,7456.63,02/22/29,IBM,Lucknow,Compliant
+A0055,Router,Rakesh Tripathi,Editorial,10/23/21,10/23/23,In Maintenance,Medium,2670.05,03/05/29,Lenovo,Bhopal,Pending Review
+A0056,Switch,Chirag Joshi,Marketing,10/07/19,10/06/22,Assigned,Low,26675.25,03/08/29,HP,Delhi,Non-Compliant
+A0057,Scanner,Madhav Das,Administration,10/22/24,10/22/27,In Maintenance,Low,4665.94,,Ubiquiti,Bhopal,Compliant
+A0058,Tablet,Naveen Rathore,Finance,08/13/18,,Assigned,Low,,,Canon,Noida,Compliant
+A0059,Laptop,,Administration,04/07/22,04/06/24,Decommissioned,Low,2039.7,09/30/29,Fortinet,Delhi,Compliant
+A0060,Projector,,Procurement,03/07/25,03/07/26,Available,High,3921.84,,Brother,Delhi,Compliant
+A0061,Access Point,Yogesh Kapoor,Production,08/09/24,08/09/25,Assigned,Low,5422.94,,APC,Noida,Compliant
+A0062,Workstation,Harsh Awasthi,Legal,12/02/21,12/02/23,Assigned,Low,,,Lenovo,Pune,Compliant
+A0063,MacBook,Jaya Reddy,Administration,08/21/25,08/20/30,Decommissioned,Medium,14579.11,07/03/29,Lenovo,Indore,Compliant
+A0064,IP Phone,Shashank Sethi,Accounts,08/19/24,,Assigned,Low,7052.75,,Lenovo,Delhi,At Risk
+A0065,Biometric Device,,Procurement,03/20/24,03/20/25,Available,Low,9951.64,,Acer,Kanpur,Compliant
+A0066,IP Phone,Hemant Bajpai,Operations,12/12/18,12/11/20,Retired,Low,14869.3,,Epson,Prayagraj,Compliant
+A0067,Access Point,Naveen Rathore,Customer Support,08/03/18,08/02/21,Assigned,Medium,,,Acer,Jaipur,Compliant
+A0068,Printer,Tanvi Sen,Procurement,06/24/21,06/23/25,In Maintenance,Medium,2779.1,,Canon,Mumbai,Compliant
+A0069,Workstation,Amisha Tiwari,Operations,09/14/23,09/13/26,In Maintenance,Medium,5455.12,,Acer,Mumbai,Compliant
+A0070,Printer,,Editorial,01/20/24,01/18/29,Retired,Low,17092.46,,Acer,Pune,Compliant
+A0071,Router,Kriti Patel,Production,11/10/19,11/09/20,In Maintenance,Medium,24270.13,10/17/29,Fortinet,Hyderabad,Non-Compliant
+A0072,Thin Client,Nikhil Mishra,IT,03/05/20,03/04/25,Assigned,Medium,11782.8,08/03/28,ASUS,Bengaluru,Compliant
+A0073,Biometric Device,,HR,05/23/23,05/21/28,Retired,Medium,12841.91,12/27/29,ASUS,Chennai,Compliant
+A0074,IP Phone,Gaurav Kaur,Security,06/28/20,06/28/23,Available,Medium,,04/29/28,Lenovo,Patna,Compliant
+A0075,Firewall,Varsha Chauhan,Finance,01/06/26,01/06/28,Assigned,Medium,67232.12,,Ubiquiti,Gurugram,Compliant
+A0076,Biometric Device,,Finance,06/02/20,06/01/25,Lost,Critical,2112.21,05/31/29,Epson,Noida,Non-Compliant
+A0077,Desktop,Rohit Dixit,IT,02/16/23,,Assigned,Medium,935.03,10/20/28,Acer,Kolkata,Compliant
+A0078,Access Point,Sanjay Ghosh,Finance,05/26/24,05/26/25,In Maintenance,Medium,14324.35,,APC,Chandigarh,At Risk
+A0079,Laptop,,Marketing,05/04/22,05/03/25,Retired,Low,6730.6,01/02/28,Canon,Mumbai,Non-Compliant
+A0080,Desktop,Tarun Chauhan,Sales,09/05/25,09/04/29,Available,Medium,,10/04/26,Epson,Bengaluru,Compliant
+A0081,Desktop,Adarsh Tiwari,Customer Support,07/16/21,07/15/26,Assigned,Medium,1223.68,01/17/29,HP,Jaipur,Compliant
+A0082,Scanner,,Operations,06/27/22,06/26/26,Decommissioned,Medium,,,APC,Chennai,Compliant
+A0083,Printer,,Engineering,01/10/20,01/09/23,Available,Low,7208.44,,ASUS,Gurugram,Non-Compliant
+A0084,UPS,Mohit Jain,Administration,11/23/24,11/23/27,Assigned,Medium,2089.8,,APC,Pune,Compliant
+A0085,Laptop,,HR,11/30/22,,Retired,Medium,7100.85,,HP,Remote,At Risk
+A0086,Server,,Accounts,12/24/22,12/23/27,Available,Low,27006.98,,Dell,Pune,Pending Review
+A0087,MacBook,Vivek Chaudhary,Legal,04/28/19,04/27/22,Assigned,High,4640.86,03/16/27,Cisco,Noida,Compliant
+A0088,Server,Tarun Chauhan,Production,12/31/25,12/31/26,Assigned,Medium,54667.83,10/17/27,Epson,Pune,Compliant
+A0089,Router,Sakshi Malhotra,Customer Support,05/13/19,05/12/21,Assigned,Medium,9661.52,,Synology,Mumbai,Compliant
+A0090,Biometric Device,Rakesh Tripathi,Security,06/19/22,06/18/26,Assigned,Low,12438.42,,Lenovo,Gurugram,Pending Review
+A0091,IP Phone,,Accounts,03/08/24,03/08/26,Available,Low,13705.33,09/22/26,Acer,Kolkata,Compliant
+A0092,Router,Hemant Bajpai,HR,07/12/20,07/11/25,Assigned,Medium,16241.37,06/11/26,Epson,Remote,Compliant
+A0093,Thin Client,,Operations,07/06/24,07/05/29,Available,Low,13896.98,05/24/29,Lenovo,Kanpur,At Risk
+A0094,Barcode Scanner,Rajat Khan,Editorial,06/01/24,06/01/25,In Maintenance,High,4700.24,,Microsoft,Prayagraj,Compliant
+A0095,Tablet,Raj Rathore,Administration,10/10/19,10/09/23,Assigned,High,2583.2,,Brother,Prayagraj,Compliant
+A0096,Server,Vivek Chaudhary,Customer Support,03/11/19,03/10/23,Assigned,Low,14861.43,,HPE,Hyderabad,At Risk
+A0097,Router,Sumit Sen,Production,02/01/26,02/01/28,Assigned,Medium,22097.82,11/20/28,Samsung,Bhopal,Compliant
+A0098,IP Phone,Mohit Jain,IT,07/19/18,,Assigned,Medium,9986.77,,Apple,Varanasi,Compliant
+A0099,Server,Arjun Nair,Security,07/26/26,07/26/27,Assigned,Low,30376.66,03/13/29,Fortinet,Chandigarh,Compliant
+A0100,Scanner,Mansi Dixit,Production,11/07/24,,Under Review,Critical,11852.02,03/17/28,Cisco,Remote,Non-Compliant
+A0101,Workstation,,Marketing,07/16/19,07/15/23,Available,Low,7974.83,11/02/26,ASUS,Prayagraj,Compliant
+A0102,Biometric Device,,Engineering,09/09/23,09/07/28,Retired,Low,7385.94,,Apple,Varanasi,Compliant
+A0103,Barcode Scanner,,Editorial,09/19/25,09/18/30,Decommissioned,Low,11852.11,,Ubiquiti,Pune,Non-Compliant
+A0104,Workstation,Ravi Reddy,Accounts,08/29/19,08/28/21,Decommissioned,Low,2093.49,,HPE,Mumbai,Compliant
+A0105,Access Point,Kavya Das,Engineering,11/09/24,11/09/25,Assigned,Low,,11/28/28,APC,Prayagraj,Compliant
+A0106,Projector,,HR,02/16/24,02/15/27,Available,Low,,,Microsoft,Kolkata,Compliant
+A0107,Tablet,Manish Rao,Engineering,06/26/23,06/25/26,Assigned,Low,10964.13,,Synology,Prayagraj,Compliant
+A0108,NAS,Harsh Awasthi,Production,08/23/19,08/22/22,Assigned,Low,16877.22,06/11/26,Cisco,Chandigarh,Compliant
+A0109,Scanner,Rahul Khan,Security,07/17/19,,In Maintenance,Medium,8302.14,05/06/27,HP,Noida,Compliant
+A0110,Access Point,,Sales,07/18/19,,Decommissioned,Medium,6400.16,,Cisco,Kolkata,Compliant
+A0111,Projector,Rajat Khan,Editorial,01/02/19,01/01/21,In Maintenance,High,16923.38,,HPE,Pune,At Risk
+A0112,Desktop,Adarsh Sharma,Production,02/03/20,02/02/23,Assigned,High,9319.8,01/19/26,Epson,Gurugram,Compliant
+A0113,Thin Client,Pankaj Patel,Legal,04/02/23,04/01/24,Available,Medium,9900.14,,Canon,Kolkata,Compliant
+A0114,Barcode Scanner,,Accounts,03/01/25,02/28/29,Decommissioned,Low,,,Acer,Indore,Compliant
+A0115,Projector,Payal Khanna,Security,04/21/22,04/20/25,Assigned,Low,10738.91,09/11/27,Microsoft,Kanpur,Compliant
+A0116,Monitor,Lakshya Roy,Administration,09/11/25,09/10/28,Assigned,Low,8495.4,,Acer,Indore,Compliant
+A0117,Server,,Administration,08/31/22,08/30/26,Decommissioned,Low,58330.17,09/22/29,APC,Patna,Compliant
+A0118,Printer,Raj Rathore,Security,02/22/24,02/21/26,In Maintenance,Low,,,Apple,Bengaluru,Compliant
+A0119,Barcode Scanner,Sourabh Das,Administration,12/30/22,12/29/26,Assigned,Medium,8676.71,,Epson,Lucknow,Compliant
+A0120,NAS,,Editorial,06/26/24,,Retired,Low,,12/05/29,Lenovo,Indore,At Risk
+A0121,Desktop,Ritu Saxena,Editorial,07/09/19,07/08/23,Assigned,Low,13814.75,02/23/28,Synology,Mumbai,Compliant
+A0122,UPS,Tarun Patel,Operations,05/29/22,05/28/24,Assigned,Medium,9797.07,02/16/26,Samsung,Hyderabad,Compliant
+A0123,Firewall,Vivek Reddy,Administration,02/12/20,02/11/21,Assigned,High,51119.24,,Microsoft,Bengaluru,At Risk
+A0124,Printer,Anjali Chauhan,Operations,09/14/24,09/14/25,In Maintenance,Low,,,HP,Mumbai,Compliant
+A0125,Workstation,Pooja Khan,Editorial,06/17/24,06/16/29,Assigned,High,,10/19/27,APC,Hyderabad,Pending Review
+A0126,Access Point,Yogesh Reddy,Editorial,08/20/24,08/20/26,Assigned,Critical,7686.5,,Samsung,Bhopal,Pending Review
+A0127,Projector,Alok Das,Engineering,05/13/21,05/12/26,Assigned,Medium,6112.52,,HP,Chandigarh,At Risk
+A0128,Access Point,,Marketing,09/21/20,09/21/23,Available,Low,12783.43,,Cisco,Kanpur,Non-Compliant
+A0129,Scanner,Priya Tripathi,Marketing,06/11/18,06/10/20,In Maintenance,Medium,7059.13,04/18/29,Canon,Kolkata,At Risk
+A0130,Laptop,Meera Patel,IT,04/26/19,04/25/23,Under Review,High,4317.63,11/25/29,Canon,Kolkata,Pending Review
+A0131,NAS,,Administration,12/07/20,12/06/24,Available,Low,12907.58,08/19/28,HP,Ahmedabad,Compliant
+A0132,Firewall,Sneha Joshi,Engineering,03/16/24,03/15/29,Assigned,Low,,08/28/27,Microsoft,Indore,Compliant
+A0133,Thin Client,Chirag Joshi,Accounts,11/20/20,11/19/24,Under Review,Critical,7182.02,08/07/29,Acer,Chandigarh,Non-Compliant
+A0134,MacBook,,HR,03/13/25,03/12/30,Lost,High,14205.23,,HPE,Mumbai,Non-Compliant
+A0135,Firewall,Aditi Tripathi,Operations,06/14/20,06/14/23,In Maintenance,High,75042.78,,Ubiquiti,Lucknow,Pending Review
+A0136,Laptop,,Legal,12/09/23,12/07/28,Available,Low,12803.18,02/05/26,ASUS,Noida,At Risk
+A0137,Monitor,Parth Das,Legal,12/13/24,12/13/27,Assigned,Low,3670.94,,Microsoft,Kolkata,Compliant
+A0138,Printer,Tanya Pandey,Accounts,07/09/26,,Under Review,High,10996.11,,ASUS,Delhi,Pending Review
+A0139,MacBook,Sneha Pandey,Production,01/26/19,01/26/20,Available,Medium,10538.17,,Lenovo,Chennai,Compliant
+A0140,Thin Client,Aarav Tiwari,Procurement,07/12/21,,In Maintenance,High,,,Lenovo,Kolkata,Compliant
+A0141,Router,Lakshya Awasthi,Procurement,08/05/25,08/04/28,Assigned,Low,17543.45,10/14/26,Brother,Kanpur,Non-Compliant
+A0142,Monitor,Rohit Gupta,Marketing,10/27/21,10/26/26,Assigned,Medium,3274.2,03/23/28,Fortinet,Indore,At Risk
+A0143,Firewall,,Sales,01/31/20,01/30/24,Available,Medium,64854.14,,Acer,Prayagraj,Compliant
+A0144,Server,Arjun Nair,Engineering,03/13/19,,Assigned,Low,23883.65,06/29/28,Fortinet,Chandigarh,Compliant
+A0145,Thin Client,Manisha Sharma,Legal,01/03/19,01/03/20,Assigned,Low,678.94,10/27/27,Synology,Hyderabad,Non-Compliant
+A0146,Barcode Scanner,Vansh Verma,Legal,11/26/19,,Assigned,Low,1417.37,,Ubiquiti,Delhi,Compliant
+A0147,UPS,Divya Kaur,Editorial,01/04/25,01/03/30,Under Review,Critical,,,Samsung,Jaipur,Non-Compliant
+A0148,Biometric Device,,Marketing,10/03/21,10/02/26,Decommissioned,Low,14235.54,,ASUS,Prayagraj,Compliant
+A0149,Projector,,Editorial,06/16/24,06/16/27,Decommissioned,Low,7679.9,,Cisco,Ahmedabad,At Risk
+A0150,Thin Client,Ritu Das,HR,04/21/18,04/20/22,In Maintenance,Medium,4724.3,03/06/27,HPE,Indore,At Risk
+A0151,Server,Varsha Roy,Accounts,05/21/25,05/20/29,Assigned,Medium,46855.37,06/01/26,HPE,Chandigarh,Compliant
+A0152,Desktop,Hemant Bajpai,Customer Support,01/09/24,01/08/25,Under Review,High,10205.12,,HP,Ahmedabad,Pending Review
+A0153,NAS,Isha Mehta,Customer Support,03/10/19,,Assigned,Medium,19360.93,,Fortinet,Patna,Compliant
+A0154,NAS,,Administration,08/12/23,08/11/24,Decommissioned,Low,33756.16,08/29/27,Acer,Patna,At Risk
+A0155,Tablet,,Sales,06/02/23,06/01/24,Available,Low,5124.19,,Apple,Lucknow,At Risk
+A0156,Projector,Isha Mishra,Accounts,04/22/26,04/21/28,Assigned,Medium,8248.28,,ASUS,Pune,At Risk
+A0157,Access Point,Rohit Dixit,Marketing,03/19/20,03/18/24,Assigned,Medium,3483.87,,Lenovo,Ahmedabad,At Risk
+A0158,Monitor,,Customer Support,08/28/21,08/28/22,Retired,Medium,4985.58,,Samsung,Ahmedabad,Compliant
+A0159,Monitor,Pallavi Arora,Sales,12/03/24,12/03/27,Assigned,Low,,04/23/29,Epson,Noida,Compliant
+A0160,Router,Sourabh Das,Sales,05/11/22,05/10/24,In Maintenance,Medium,,05/16/28,ASUS,Chandigarh,Compliant
+A0161,Router,Bhavna Jain,Administration,07/12/21,07/11/26,Assigned,Low,1230.0,,Synology,Bhopal,At Risk
+A0162,MacBook,Amisha Tiwari,Marketing,12/18/25,12/17/29,In Maintenance,Low,12040.27,,Microsoft,Chandigarh,Compliant
+A0163,Tablet,,HR,07/22/23,07/21/24,Decommissioned,Medium,8375.04,,HP,Gurugram,Compliant
+A0164,Thin Client,Rakesh Kapoor,IT,04/03/26,04/02/28,Under Review,Critical,7021.12,,Fortinet,Noida,Non-Compliant
+A0165,Firewall,,IT,12/07/21,12/06/26,Retired,Low,63863.7,12/06/26,Brother,Chandigarh,At Risk
+A0166,Scanner,,Procurement,11/23/25,11/22/30,Available,Medium,11837.47,,HPE,Kanpur,Compliant
+A0167,Scanner,Hemant Nair,Production,06/28/19,06/27/22,In Maintenance,Medium,2392.32,10/16/29,Samsung,Gurugram,Compliant
+A0168,Printer,Nisha Kapoor,Accounts,10/13/23,10/12/26,Decommissioned,Low,13221.07,,Fortinet,Patna,Non-Compliant
+A0169,Printer,,Customer Support,10/26/22,10/25/26,Available,Medium,8092.86,,Ubiquiti,Jaipur,Compliant
+A0170,Desktop,Nikhil Mishra,Finance,03/08/18,,Assigned,Low,14883.29,06/22/28,Acer,Kolkata,Pending Review
+A0171,Router,Vivek Reddy,Production,01/18/19,01/17/22,Under Review,High,16573.87,,Epson,Hyderabad,At Risk
+A0172,Access Point,Varsha Chauhan,Accounts,01/05/18,01/05/19,Assigned,Medium,,,Canon,Noida,Compliant
+A0173,Access Point,Gaurav Mishra,Engineering,07/26/20,07/26/21,Assigned,Low,4839.2,,Acer,Mumbai,At Risk
+A0174,Printer,Rohit Dixit,Legal,04/16/25,04/15/28,In Maintenance,Medium,20317.78,07/10/29,Cisco,Delhi,Compliant
+A0175,Monitor,,HR,04/22/22,04/21/26,Decommissioned,Medium,,,Microsoft,Chandigarh,Compliant
+A0176,Biometric Device,,Procurement,09/29/25,,Decommissioned,Low,,09/10/27,Epson,Kanpur,Non-Compliant
+A0177,Firewall,Pooja Patel,Administration,08/09/23,08/08/24,Assigned,Low,75044.33,01/25/26,HPE,Patna,At Risk
+A0178,Thin Client,Kavya Bansal,Accounts,10/26/18,,Assigned,Low,1077.49,,APC,Kolkata,At Risk
+A0179,Workstation,Parth Yadav,Customer Support,07/06/22,,Assigned,Low,,06/15/29,Cisco,Mumbai,Compliant
+A0180,Thin Client,Vishal Sen,Sales,07/24/26,07/24/27,Assigned,Low,14324.71,,HPE,Noida,Compliant
+A0181,IP Phone,Shivam Saxena,Procurement,06/21/25,06/21/27,In Maintenance,Low,10671.74,,APC,Bhopal,Pending Review
+A0182,Scanner,Rajat Khan,HR,01/05/21,01/05/22,Assigned,Medium,5608.44,03/02/26,Lenovo,Indore,Compliant
+A0183,IP Phone,Arjun Reddy,Legal,05/10/24,05/10/26,Assigned,Medium,,,Microsoft,Bhopal,Non-Compliant
+A0184,Laptop,,Finance,07/08/18,07/07/22,Retired,Medium,15548.75,01/02/27,Microsoft,Varanasi,Compliant
+A0185,Projector,,Editorial,05/05/19,05/04/20,Retired,Medium,17684.04,,Fortinet,Kolkata,Compliant
+A0186,Tablet,Pallavi Arora,Sales,02/02/18,02/01/21,Assigned,Medium,9529.4,,Ubiquiti,Bengaluru,Compliant
+A0187,Thin Client,,Customer Support,08/07/22,,Decommissioned,Medium,13219.38,07/26/29,Samsung,Kolkata,Compliant
+A0188,Monitor,,IT,07/09/23,07/08/25,Available,Low,,07/10/26,HPE,Patna,At Risk
+A0189,IP Phone,Varsha Chauhan,Engineering,09/02/23,,Assigned,Medium,1403.1,06/03/26,Epson,Chennai,Compliant
+A0190,Projector,,Security,04/01/26,03/31/30,Decommissioned,Low,,,Apple,Mumbai,Compliant
+A0191,Monitor,,HR,05/10/19,05/09/21,Available,Low,7746.1,,Epson,Remote,At Risk
+A0192,Desktop,,IT,01/09/19,01/08/22,Retired,Low,4420.39,04/11/26,Samsung,Gurugram,Compliant
+A0193,Thin Client,,Engineering,02/22/19,02/21/21,Available,Medium,,,Cisco,Prayagraj,Compliant
+A0194,UPS,Ananya Singh,Accounts,12/11/18,12/10/21,In Maintenance,Low,,06/03/26,Fortinet,Mumbai,At Risk
+A0195,Printer,Ujjwal Awasthi,Security,06/24/18,06/24/19,Retired,Medium,18255.39,,Samsung,Varanasi,Compliant
+A0196,Router,Naina Singh,Sales,01/31/21,01/31/23,Assigned,Low,6898.83,,Synology,Indore,Compliant
+A0197,Desktop,Sameer Yadav,Operations,09/14/22,09/13/27,Assigned,Low,8474.29,,Brother,Indore,Compliant
+A0198,Thin Client,Shivam Dixit,Customer Support,08/10/21,08/10/23,Available,High,924.9,,HP,Indore,Compliant
+A0199,Workstation,Zoya Iyer,Sales,02/15/19,02/14/21,Decommissioned,Low,13800.26,,Microsoft,Ahmedabad,Non-Compliant
+A0200,NAS,Aarav Tiwari,Sales,12/23/19,12/22/22,Under Review,Critical,21725.78,11/29/29,Acer,Ahmedabad,Pending Review
+A0201,Switch,Pallavi Awasthi,Production,01/30/24,01/29/28,Under Review,High,,,APC,Indore,Non-Compliant
+A0202,Laptop,,Sales,06/19/19,06/18/21,Lost,High,,10/25/27,Acer,Noida,Pending Review
+A0203,Workstation,Gaurav Mishra,Production,03/11/22,03/10/26,Assigned,Low,2478.55,11/21/27,Ubiquiti,Jaipur,At Risk
+A0204,Router,Siddharth Bansal,Engineering,11/18/24,11/18/26,Under Review,Critical,18615.88,12/26/26,ASUS,Lucknow,Non-Compliant
+A0205,Barcode Scanner,Akash Pandey,Marketing,05/13/18,05/12/21,Retired,Low,,06/06/29,Acer,Jaipur,At Risk
+A0206,Printer,Sachin Singh,IT,11/19/19,11/18/20,Assigned,Low,19619.72,10/04/29,Microsoft,Delhi,Compliant
+A0207,UPS,,Editorial,07/17/18,07/16/22,Decommissioned,Medium,8195.54,04/27/28,Ubiquiti,Ahmedabad,Compliant
+A0208,Firewall,Deepak Tripathi,HR,04/22/21,,Available,Low,,,ASUS,Delhi,At Risk
+A0209,Thin Client,Tanvi Sen,Security,08/30/24,08/29/28,Under Review,Critical,2892.46,06/02/28,HP,Noida,Non-Compliant
+A0210,Projector,Zeeshan Sharma,IT,10/26/25,10/25/30,Under Review,High,5038.32,,Synology,Indore,At Risk
+A0211,Server,Jaya Reddy,Finance,12/25/18,12/24/23,Assigned,Low,,07/18/26,Lenovo,Indore,Compliant
+A0212,Monitor,,Editorial,05/31/25,05/30/30,Decommissioned,Low,3742.28,,IBM,Gurugram,Compliant
+A0213,IP Phone,Vivek Reddy,Editorial,04/30/24,,Assigned,Medium,,09/28/29,HPE,Ahmedabad,At Risk
+A0214,Firewall,Dev Chaudhary,Legal,11/11/23,11/09/28,Assigned,Low,22673.15,08/30/28,HP,Bhopal,Compliant
+A0215,Barcode Scanner,,Security,12/15/24,12/14/28,Available,High,14596.39,,HP,Varanasi,At Risk
+A0216,Printer,Tanya Nair,Accounts,08/29/19,08/28/22,Available,Low,17954.22,,Synology,Jaipur,Compliant
+A0217,Scanner,Pooja Khan,Legal,12/27/24,12/26/28,Available,Medium,,,Apple,Noida,Compliant
+A0218,Barcode Scanner,Jaya Jain,Customer Support,01/03/24,01/02/28,Assigned,Medium,8794.34,,Samsung,Mumbai,Compliant
+A0219,Biometric Device,Sameer Tripathi,Procurement,06/08/18,06/07/21,In Maintenance,Medium,,,Brother,Lucknow,Compliant
+A0220,Projector,,Production,07/07/23,07/06/24,Decommissioned,Medium,,04/12/27,Canon,Chennai,Non-Compliant
+A0221,Access Point,Anjali Saxena,Procurement,12/15/22,12/14/26,In Maintenance,Medium,12404.75,11/23/28,Epson,Bhopal,Compliant
+A0222,NAS,,HR,05/18/24,,Decommissioned,Low,29701.74,,HP,Patna,Compliant
+A0223,Switch,Adarsh Sharma,Editorial,08/31/23,08/30/24,Assigned,Low,18430.24,05/11/27,Synology,Patna,At Risk
+A0224,UPS,,HR,09/22/25,,Retired,Low,,,Microsoft,Bengaluru,At Risk
+A0225,Scanner,Atul Khan,Accounts,08/26/25,,Assigned,High,,08/18/29,IBM,Remote,At Risk
+A0226,Tablet,Jatin Reddy,Engineering,02/01/21,01/31/25,Under Review,Critical,7267.12,07/29/28,Apple,Lucknow,Pending Review
+A0227,Workstation,Kriti Srivastava,Accounts,04/18/24,04/17/29,Under Review,Critical,7485.21,,Canon,Chennai,At Risk
+A0228,Scanner,Shivam Saxena,Accounts,02/11/20,02/10/22,Decommissioned,Low,4379.36,05/13/29,Ubiquiti,Kolkata,Non-Compliant
+A0229,Scanner,Dev Chaudhary,Security,04/06/26,,Assigned,Medium,4643.47,03/17/29,Ubiquiti,Patna,Compliant
+A0230,Workstation,Manish Shukla,Editorial,01/12/20,01/11/24,Retired,Low,12220.99,,Canon,Delhi,At Risk
+A0231,Firewall,Farhan Nair,Sales,09/19/22,09/18/25,Assigned,Medium,68841.04,04/14/29,Lenovo,Indore,At Risk
+A0232,Switch,Siddharth Bansal,Legal,04/13/22,04/12/26,Assigned,Low,5414.91,,Fortinet,Mumbai,Compliant
+A0233,Projector,Sourabh Das,Production,09/24/21,09/24/23,Decommissioned,Medium,,,ASUS,Ahmedabad,Compliant
+A0234,Router,Sahil Malhotra,Administration,11/21/24,11/20/28,Decommissioned,Low,1905.41,09/04/28,Dell,Jaipur,Non-Compliant
+A0235,Workstation,Varun Gupta,IT,01/10/25,01/10/27,Assigned,Medium,1989.27,12/07/27,Lenovo,Kanpur,Compliant
+A0236,Tablet,,Editorial,11/17/23,11/16/25,Available,Low,5709.14,,Samsung,Lucknow,At Risk
+A0237,Firewall,,IT,03/26/26,,Decommissioned,Low,53790.53,09/10/26,IBM,Chandigarh,Compliant
+A0238,Biometric Device,Muskan Tiwari,Finance,06/04/25,,In Maintenance,Low,6543.25,04/09/26,Ubiquiti,Mumbai,Compliant
+A0239,Switch,Aditi Tripathi,Engineering,05/18/21,05/18/22,In Maintenance,Low,21470.7,07/07/27,APC,Remote,At Risk
+A0240,Monitor,Akash Chauhan,Editorial,08/01/23,07/31/25,Assigned,Low,3542.34,12/07/28,Synology,Indore,Compliant
+A0241,Switch,Vikas Srivastava,Engineering,08/18/20,,Under Review,High,20567.13,08/15/26,APC,Delhi,Non-Compliant
+A0242,Monitor,Pooja Patel,Security,02/14/23,02/13/26,Assigned,High,,,Epson,Patna,At Risk
+A0243,Projector,,Marketing,07/03/26,07/03/27,Decommissioned,Medium,6587.23,09/20/29,IBM,Delhi,Pending Review
+A0244,UPS,Ankit Awasthi,Production,06/30/22,06/29/26,Assigned,Medium,17162.76,,ASUS,Noida,Compliant
+A0245,Server,Isha Mishra,Engineering,03/01/19,02/28/24,Decommissioned,Medium,17688.24,03/11/29,Dell,Mumbai,Non-Compliant
+A0246,MacBook,Nikhil Mishra,Security,07/08/18,,Available,Medium,10329.97,01/26/26,Microsoft,Jaipur,Compliant
+A0247,Workstation,Chirag Sharma,Legal,01/26/19,01/25/21,In Maintenance,High,6080.71,09/21/29,HP,Lucknow,Pending Review
+A0248,Router,Tanvi Malhotra,Legal,11/03/18,11/02/21,Retired,Low,2208.42,,Samsung,Prayagraj,Compliant
+A0249,Firewall,Kavya Bansal,Operations,12/27/18,12/26/22,Available,Low,60892.92,,HP,Chandigarh,Compliant
+A0250,Thin Client,Chirag Sharma,Finance,02/24/25,02/23/30,Retired,Medium,14280.15,09/02/29,Microsoft,Gurugram,At Risk
+A0251,Projector,,Legal,01/14/26,01/13/30,Decommissioned,Medium,4769.7,,Epson,Chandigarh,Compliant
+A0252,Workstation,Saloni Sethi,Sales,11/04/19,11/03/23,In Maintenance,High,3219.38,,Cisco,Gurugram,Compliant
+A0253,Switch,Isha Mehta,Engineering,07/10/18,07/09/23,Assigned,Medium,14535.55,,Ubiquiti,Lucknow,Compliant
+A0254,Workstation,Naveen Gupta,Engineering,07/24/24,07/23/29,Assigned,High,3017.93,12/29/26,Samsung,Remote,At Risk
+A0255,Biometric Device,Naina Chauhan,Security,09/11/22,09/10/24,Assigned,Medium,14572.13,,HPE,Remote,Compliant
+A0256,Workstation,,Editorial,07/09/21,07/08/26,Retired,Medium,,02/16/27,Acer,Pune,Compliant
+A0257,Workstation,Sahil Patel,Legal,12/19/25,,In Maintenance,Medium,14168.77,09/10/28,Synology,Kolkata,Compliant
+A0258,Access Point,Akash Chauhan,Customer Support,04/14/18,04/14/19,Assigned,Medium,,,Epson,Chennai,Compliant
+A0259,Server,Rakesh Tripathi,Production,04/15/20,04/15/21,Assigned,High,,07/15/28,Synology,Hyderabad,Pending Review
+A0260,Thin Client,Prakash Saxena,Marketing,03/24/21,03/24/22,Assigned,Medium,11927.62,03/04/28,HP,Lucknow,Pending Review
+A0261,Scanner,Kavya Bansal,IT,07/12/20,07/12/23,In Maintenance,Medium,3000.45,01/24/29,Fortinet,Pune,Compliant
+A0262,Printer,Vivek Chaudhary,HR,05/04/19,05/03/23,Under Review,Critical,4379.51,,Canon,Gurugram,Non-Compliant
+A0263,Server,Chirag Joshi,Finance,09/10/24,,Assigned,Medium,26080.84,06/14/29,Lenovo,Jaipur,Compliant
+A0264,Workstation,Sumit Sen,IT,10/07/18,10/06/20,Under Review,High,5566.34,01/04/29,Canon,Jaipur,Pending Review
+A0265,UPS,Mansi Dixit,Editorial,12/13/23,12/11/28,Assigned,Medium,,08/22/29,Microsoft,Kanpur,Compliant
+A0266,Projector,Nisha Kapoor,Marketing,11/16/20,11/16/23,Lost,Critical,14098.4,,HP,Kolkata,At Risk
+A0267,Switch,Tanvi Malhotra,Sales,01/13/24,01/12/25,Available,Medium,7575.49,,Cisco,Chandigarh,At Risk
+A0268,Access Point,,Accounts,09/11/25,09/10/29,Retired,Low,,03/19/26,IBM,Chandigarh,Compliant
+A0269,Printer,Isha Mehta,Procurement,05/09/22,05/08/26,Retired,Low,,,Lenovo,Ahmedabad,Compliant
+A0270,Desktop,,Engineering,08/22/23,,Retired,Medium,4725.7,09/10/27,Dell,Indore,Compliant
+A0271,Router,Sameer Tripathi,Legal,02/14/24,02/13/26,Assigned,High,24168.77,,Brother,Lucknow,Pending Review
+A0272,Thin Client,,Production,01/21/18,01/20/22,Available,High,11350.3,06/24/26,Cisco,Varanasi,Compliant
+A0273,Workstation,Zeeshan Yadav,HR,12/01/24,12/01/26,Assigned,Low,8725.74,,Synology,Gurugram,Non-Compliant
+A0274,Thin Client,Sonal Rathore,Operations,10/23/20,,Assigned,Medium,5678.51,09/24/28,Epson,Remote,Compliant
+A0275,Printer,Riya Roy,Security,01/20/23,01/19/26,Assigned,Medium,,,HPE,Pune,At Risk
+A0276,Laptop,Zeeshan Yadav,Sales,12/27/25,12/26/29,Assigned,Low,12488.78,,Fortinet,Patna,Compliant
+A0277,Tablet,,Administration,10/20/24,,Available,Low,13423.81,,Lenovo,Delhi,Non-Compliant
+A0278,Laptop,,Production,07/11/24,07/10/29,Available,Low,,,Synology,Indore,At Risk
+A0279,Server,Esha Saxena,Sales,03/23/26,03/22/28,Assigned,Low,,11/11/28,Microsoft,Remote,Compliant
+A0280,Router,,Customer Support,01/04/20,01/02/25,Available,Low,12604.08,10/27/26,Ubiquiti,Hyderabad,Compliant
+A0281,Printer,Adarsh Tiwari,Editorial,07/01/25,06/30/28,Assigned,Low,19512.59,,Apple,Bhopal,Compliant
+A0282,Scanner,,Production,05/24/24,05/23/28,Decommissioned,Medium,10157.25,,Microsoft,Bhopal,Compliant
+A0283,NAS,,Sales,05/29/23,05/28/24,Retired,Medium,9974.7,10/12/26,ASUS,Pune,Compliant
+A0284,UPS,,Procurement,08/01/20,08/01/23,Decommissioned,Low,10101.4,09/13/28,HPE,Lucknow,Compliant
+A0285,Firewall,Tanya Pandey,Finance,10/22/19,,Assigned,Low,,03/18/29,APC,Prayagraj,At Risk
+A0286,Biometric Device,Aditya Tripathi,Procurement,03/07/21,03/07/23,In Maintenance,Low,13075.88,,Acer,Ahmedabad,At Risk
+A0287,Router,Shashank Sethi,Procurement,11/18/19,11/17/22,In Maintenance,Low,6515.53,05/06/29,Cisco,Bhopal,Compliant
+A0288,Workstation,Zoya Bansal,Accounts,10/16/24,,Assigned,Medium,13227.41,06/13/29,Lenovo,Indore,Non-Compliant
+A0289,Server,Kunal Tiwari,Security,08/11/25,08/10/30,In Maintenance,High,35026.94,03/30/26,Samsung,Patna,Compliant
+A0290,Barcode Scanner,Harsh Awasthi,Customer Support,06/17/24,,Decommissioned,Low,3871.44,,Synology,Varanasi,Compliant
+A0291,Scanner,Varun Gupta,IT,06/25/24,06/24/29,Assigned,Low,8502.99,,Acer,Varanasi,Compliant
+A0292,Barcode Scanner,Naveen Rathore,Editorial,10/01/22,09/30/27,Assigned,Low,11447.09,,Ubiquiti,Pune,At Risk
+A0293,UPS,,Legal,06/10/21,06/09/25,Available,Low,,09/12/29,ASUS,Noida,At Risk
+A0294,Switch,Karan Singh,Legal,03/05/24,03/05/25,Assigned,Low,1650.78,,HPE,Delhi,Compliant
+A0295,Printer,Shashank Tiwari,Editorial,10/30/24,,Assigned,Medium,13893.28,,HP,Pune,Non-Compliant
+A0296,MacBook,Aditya Tripathi,Administration,10/24/23,10/23/24,Assigned,Low,3859.23,11/11/28,Microsoft,Lucknow,Compliant
+A0297,Router,Neeraj Awasthi,Operations,12/17/21,12/16/25,Under Review,High,,11/26/28,Synology,Kolkata,Non-Compliant
+A0298,Thin Client,Aman Awasthi,Security,02/06/21,02/06/23,In Maintenance,Low,4286.06,04/07/28,Lenovo,Bhopal,Compliant
+A0299,Tablet,Sumit Sen,Sales,11/21/20,11/20/25,Under Review,Critical,5967.66,,Canon,Gurugram,Non-Compliant
+A0300,IP Phone,Rohit Bajpai,Security,05/29/23,,In Maintenance,Medium,14915.87,,Canon,Varanasi,Compliant
+A0301,UPS,,Legal,12/14/20,12/14/21,Available,Medium,7497.86,,Canon,Patna,Compliant
+A0302,Switch,Naina Singh,Security,05/15/26,05/14/28,In Maintenance,Low,,02/13/27,Microsoft,Bengaluru,Compliant
+A0303,Firewall,Zoya Iyer,Production,03/13/19,,In Maintenance,Low,41949.86,,HP,Indore,At Risk
+A0304,UPS,Esha Saxena,Procurement,01/30/21,01/29/26,Assigned,Medium,,,HPE,Indore,Compliant
+A0305,Thin Client,,Finance,09/12/25,09/11/29,Available,Low,5076.94,12/01/29,Samsung,Ahmedabad,Compliant
+A0306,Monitor,Rahul Khan,Sales,02/06/20,02/05/22,Assigned,Low,3416.32,,HPE,Patna,Compliant
+A0307,UPS,Arjun Reddy,Production,01/07/20,01/05/25,Assigned,High,14695.49,,HPE,Prayagraj,Pending Review
+A0308,Switch,,HR,04/22/23,04/21/25,Decommissioned,Medium,25707.61,10/03/26,Epson,Chennai,At Risk
+A0309,Thin Client,Yogesh Kapoor,Production,02/10/19,02/10/20,In Maintenance,Low,12665.09,,IBM,Patna,Non-Compliant
+A0310,UPS,Diksha Nair,Legal,03/23/18,03/22/21,Available,Medium,,05/25/29,ASUS,Kolkata,Compliant
+A0311,UPS,Aman Sen,Sales,04/05/26,04/05/27,In Maintenance,Low,13002.53,,Canon,Varanasi,Compliant
+A0312,Biometric Device,Rohit Gupta,Procurement,11/21/18,11/20/20,Assigned,Medium,10801.29,,Fortinet,Patna,Compliant
+A0313,Barcode Scanner,Naveen Gupta,Legal,11/17/19,11/16/20,Under Review,Critical,,,Lenovo,Bengaluru,Pending Review
+A0314,Router,Abhishek Joshi,Marketing,04/23/23,04/22/24,Assigned,Low,2998.03,12/09/28,Samsung,Kolkata,Compliant
+A0315,Firewall,,IT,06/02/19,,Decommissioned,Medium,,02/28/26,Canon,Indore,At Risk
+A0316,IP Phone,,Production,12/28/22,,Available,Medium,,01/09/29,HPE,Bhopal,Compliant
+A0317,Thin Client,,Editorial,07/19/20,07/18/24,Lost,High,2757.9,,APC,Mumbai,Non-Compliant
+A0318,UPS,,Editorial,07/08/23,07/07/27,Available,Medium,16161.33,,Synology,Patna,At Risk
+A0319,Switch,,Marketing,10/20/20,10/19/24,Retired,Low,13533.82,03/28/27,IBM,Kolkata,Compliant
+A0320,Thin Client,Farhan Mishra,Customer Support,10/08/18,10/07/21,Assigned,Medium,7065.12,,Canon,Lucknow,Compliant
+A0321,Server,Atul Khan,Finance,02/01/20,01/31/23,Under Review,High,55897.49,,Acer,Lucknow,Non-Compliant
+A0322,MacBook,Sahil Patel,IT,08/04/23,08/03/27,Assigned,High,12731.42,03/06/26,IBM,Prayagraj,At Risk
+A0323,Printer,,Legal,10/21/20,10/21/21,Available,Medium,6228.21,,HP,Bengaluru,Compliant
+A0324,IP Phone,,Engineering,05/03/20,05/03/23,Decommissioned,Low,1111.7,11/21/26,Epson,Bengaluru,Compliant
+A0325,UPS,Suman Yadav,Security,06/11/20,06/11/22,Assigned,Low,4179.85,,Microsoft,Lucknow,Compliant
+A0326,Desktop,,Procurement,09/08/24,09/08/25,Decommissioned,Medium,10509.01,,HP,Kanpur,At Risk
+A0327,UPS,Bharat Sinha,Accounts,03/16/19,,Assigned,Medium,15982.67,,Fortinet,Bengaluru,At Risk
+A0328,Laptop,Dev Khan,Engineering,10/23/20,10/22/24,Assigned,Low,12789.05,02/18/29,Brother,Jaipur,Compliant
+A0329,IP Phone,,Editorial,03/21/24,03/20/29,Retired,Medium,4318.56,,APC,Prayagraj,Compliant
+A0330,Router,Naina Chauhan,Security,12/15/24,12/15/25,Assigned,Medium,5556.87,01/08/29,Acer,Remote,Non-Compliant
+A0331,Tablet,Varun Tiwari,Sales,03/29/19,,Assigned,High,,,HP,Bengaluru,At Risk
+A0332,Monitor,Deepak Tripathi,Administration,05/27/24,05/26/28,Assigned,Low,6461.17,,Lenovo,Lucknow,Compliant
+A0333,Switch,Gaurav Kaur,Accounts,04/02/23,04/01/24,Available,Low,24136.11,05/01/28,APC,Kanpur,Compliant
+A0334,Printer,Zeeshan Yadav,Production,10/29/23,,Assigned,Medium,5055.51,12/24/28,ASUS,Chandigarh,Compliant
+A0335,Thin Client,Alok Mishra,Marketing,01/06/22,01/05/26,Decommissioned,Medium,8474.5,12/08/26,Synology,Remote,Compliant
+A0336,IP Phone,Mohit Jain,Security,03/03/24,03/03/27,Assigned,Medium,6743.53,04/24/28,Synology,Bengaluru,Compliant
+A0337,NAS,,Customer Support,01/14/22,01/13/26,Available,Medium,34446.09,01/01/26,Epson,Lucknow,Compliant
+A0338,Tablet,Varun Tiwari,IT,03/30/18,03/29/21,Assigned,Low,13925.88,11/13/28,Brother,Mumbai,Compliant
+A0339,Server,Rani Joshi,Editorial,10/20/20,10/20/23,Assigned,Medium,69251.73,,Ubiquiti,Pune,Non-Compliant
+A0340,MacBook,,Production,01/26/19,01/25/22,Lost,High,6032.42,,Brother,Varanasi,At Risk
+A0341,Access Point,Mohit Yadav,Security,05/21/26,05/20/31,Retired,Medium,6046.06,07/22/29,Canon,Chandigarh,Compliant
+A0342,Barcode Scanner,Sanjay Ghosh,HR,09/20/19,,Assigned,Medium,11416.18,03/15/28,HPE,Kolkata,Compliant
+A0343,NAS,Vikas Khan,HR,05/04/23,05/03/24,Assigned,Medium,,06/22/27,Acer,Mumbai,Non-Compliant
+A0344,MacBook,Naveen Gupta,Legal,04/25/25,04/24/30,Assigned,Medium,1538.84,12/09/28,Lenovo,Noida,Compliant
+A0345,Access Point,Farhan Mishra,Marketing,08/06/21,08/06/22,Assigned,Critical,9435.2,12/13/26,Acer,Gurugram,At Risk
+A0346,Desktop,,Security,03/12/22,03/12/23,Retired,Low,,,Epson,Lucknow,At Risk
+A0347,Projector,,Engineering,04/14/23,,Decommissioned,Medium,4464.62,,Acer,Lucknow,Compliant
+A0348,NAS,,Procurement,11/12/20,11/12/23,Lost,Critical,11316.65,,Dell,Delhi,Pending Review
+A0349,NAS,Ritu Saxena,Accounts,01/15/22,01/15/23,Assigned,Critical,15062.0,,Apple,Jaipur,Pending Review
+A0350,MacBook,Muskan Patel,Production,02/03/20,02/02/24,In Maintenance,Low,,12/30/29,Canon,Indore,Compliant
+A0351,NAS,Kriti Srivastava,Engineering,09/03/25,09/02/28,Assigned,High,18790.67,,IBM,Prayagraj,Pending Review
+A0352,Laptop,Pooja Patel,Legal,09/14/19,09/13/23,Under Review,High,9756.35,06/29/26,Microsoft,Ahmedabad,At Risk
+A0353,Server,Parth Yadav,Marketing,09/10/21,09/10/23,Under Review,High,,,Epson,Bhopal,Non-Compliant
+A0354,Server,Zoya Bansal,Marketing,05/11/25,05/11/27,Under Review,High,71402.11,,Canon,Mumbai,Non-Compliant
+A0355,Laptop,Aarav Verma,Customer Support,08/12/22,08/11/25,Assigned,Low,,,IBM,Remote,Compliant
+A0356,Barcode Scanner,Varsha Roy,Procurement,08/03/20,08/03/23,Assigned,High,2444.26,,Brother,Pune,Compliant
+A0357,NAS,,Administration,07/15/20,,Available,Low,33381.44,01/31/26,Cisco,Bengaluru,Compliant
+A0358,Printer,Shreya Arora,HR,12/02/24,12/02/27,Under Review,Critical,17300.51,05/21/27,Canon,Prayagraj,Pending Review
+A0359,Biometric Device,Vishal Sen,Engineering,11/22/23,11/21/24,In Maintenance,Low,12491.65,,APC,Chandigarh,Pending Review
+A0360,NAS,Divya Tripathi,Engineering,10/16/23,10/15/24,Assigned,Medium,31242.92,,ASUS,Varanasi,Compliant
+A0361,Tablet,,Procurement,08/06/19,08/05/23,Lost,High,3106.69,,HPE,Jaipur,At Risk
+A0362,IP Phone,Manish Rao,Finance,12/28/25,12/27/29,Assigned,Medium,9904.36,,Apple,Delhi,Compliant
+A0363,Monitor,,Engineering,11/16/23,11/14/28,Available,Medium,,,ASUS,Jaipur,Compliant
+A0364,Barcode Scanner,Zoya Iyer,Production,10/27/19,10/26/21,In Maintenance,Medium,4988.02,04/16/26,ASUS,Noida,Compliant
+A0365,Server,Esha Srivastava,IT,02/20/18,02/19/22,Assigned,Low,39542.68,01/12/26,Fortinet,Varanasi,Compliant
+A0366,IP Phone,Varun Gupta,Operations,09/29/20,09/29/23,In Maintenance,Low,12466.16,,Brother,Kanpur,Compliant
+A0367,Server,Ujjwal Arora,Production,10/07/24,10/07/25,Assigned,Medium,17477.39,,Synology,Pune,Compliant
+A0368,IP Phone,Adarsh Tiwari,Engineering,01/17/19,01/16/22,In Maintenance,Low,1481.17,,Epson,Indore,Compliant
+A0369,Server,Farhan Nair,Operations,09/10/21,09/09/26,In Maintenance,Low,,,APC,Delhi,Compliant
+A0370,MacBook,Atul Bansal,Engineering,10/16/22,10/15/25,In Maintenance,High,9537.04,,Ubiquiti,Bhopal,Pending Review
+A0371,MacBook,Chetan Sethi,Administration,12/12/25,12/12/27,Decommissioned,Low,,,Cisco,Remote,Non-Compliant
+A0372,Access Point,Nitin Awasthi,Marketing,04/14/24,04/14/26,Assigned,Low,,,Epson,Kolkata,At Risk
+A0373,Workstation,Aditi Tripathi,Legal,04/12/19,04/11/22,Assigned,Low,922.2,03/11/29,Canon,Indore,Compliant
+A0374,MacBook,Zoya Bansal,Customer Support,05/27/23,05/26/27,Assigned,High,7205.82,01/04/29,HP,Bhopal,Pending Review
+A0375,Tablet,,Procurement,01/04/24,,Decommissioned,Medium,13784.7,,Acer,Chennai,Compliant
+A0376,Laptop,Ayush Roy,Sales,12/29/23,12/27/28,Under Review,Critical,15671.01,01/19/27,Canon,Kanpur,Pending Review
+A0377,Scanner,Esha Srivastava,Marketing,03/03/22,03/02/25,Assigned,Medium,2056.99,,Lenovo,Gurugram,Non-Compliant
+A0378,Workstation,Bhavna Jain,Finance,02/19/20,02/18/24,Decommissioned,Low,5246.4,12/08/28,APC,Mumbai,At Risk
+A0379,Switch,Aarav Verma,Engineering,01/02/26,01/02/27,Assigned,Medium,21080.99,,Fortinet,Kanpur,Compliant
+A0380,Monitor,,Legal,04/03/18,04/02/21,Decommissioned,Low,,,IBM,Chandigarh,Compliant
+A0381,Projector,,Customer Support,09/04/19,09/03/20,Available,Low,9739.03,,Canon,Chennai,Compliant
+A0382,Server,,Engineering,12/03/19,,Decommissioned,Low,8550.83,11/25/27,HP,Noida,Compliant
+A0383,NAS,Pankaj Patel,Finance,01/04/20,01/02/25,Assigned,Low,22530.25,11/14/29,Synology,Delhi,At Risk
+A0384,IP Phone,Pankaj Bansal,Procurement,02/03/19,02/02/23,Assigned,High,2583.96,,Brother,Prayagraj,Compliant
+A0385,Router,,Engineering,08/23/21,08/23/22,Lost,Critical,,,ASUS,Kolkata,At Risk
+A0386,UPS,Vishal Sen,Procurement,02/26/19,02/26/20,In Maintenance,Medium,16056.19,,HPE,Hyderabad,Compliant
+A0387,Biometric Device,Adarsh Sharma,IT,09/28/18,09/27/23,Available,Low,8724.56,,ASUS,Delhi,Compliant
+A0388,Barcode Scanner,,Production,03/12/23,03/11/24,Available,Medium,6384.01,12/27/26,Samsung,Jaipur,Compliant
+A0389,MacBook,Akash Chauhan,Accounts,06/10/20,06/09/25,In Maintenance,Medium,11477.63,07/26/29,Epson,Prayagraj,Compliant
+A0390,Biometric Device,,Procurement,07/20/21,07/19/24,Available,Critical,13769.21,06/09/28,Dell,Remote,Pending Review
+A0391,Workstation,Sakshi Dixit,Marketing,02/21/22,02/21/23,Retired,Low,14691.1,,Dell,Hyderabad,At Risk
+A0392,Access Point,Prakash Mehta,Engineering,12/25/25,12/24/29,In Maintenance,Low,,,Synology,Prayagraj,Compliant
+A0393,UPS,Karan Singh,Production,07/07/25,,Assigned,High,3735.92,,HPE,Mumbai,Pending Review
+A0394,Printer,Riya Roy,HR,02/11/23,02/10/28,In Maintenance,Medium,,06/30/29,Fortinet,Prayagraj,Compliant
+A0395,UPS,Suman Yadav,IT,01/31/18,01/31/20,Assigned,Low,11377.16,07/06/27,Ubiquiti,Patna,Pending Review
+A0396,Monitor,,Procurement,08/05/19,08/03/24,Available,High,1164.99,07/27/27,Microsoft,Indore,At Risk
+A0397,Printer,Mansi Reddy,Accounts,07/03/21,07/02/24,In Maintenance,Medium,,,Canon,Varanasi,At Risk
+A0398,UPS,Farhan Mishra,Customer Support,05/25/18,05/24/23,Assigned,Medium,12956.7,02/28/29,Epson,Remote,Compliant
+A0399,Laptop,,Editorial,11/11/18,11/10/21,Available,Low,5533.73,,ASUS,Ahmedabad,Non-Compliant
+A0400,Server,Ankit Verma,Accounts,11/10/25,11/10/27,Available,Low,10908.1,03/09/26,Acer,Indore,At Risk
+A0401,Access Point,Sneha Pandey,Customer Support,02/21/26,02/21/28,Assigned,Low,1287.72,,HP,Pune,At Risk
+A0402,IP Phone,,Marketing,06/09/26,06/08/28,Available,Low,7381.55,,Dell,Kolkata,At Risk
+A0403,IP Phone,Rani Joshi,Marketing,08/29/25,08/29/26,In Maintenance,Medium,12741.47,07/29/29,IBM,Jaipur,Compliant
+A0404,Scanner,,Editorial,07/20/24,07/20/26,Decommissioned,Low,6623.47,04/20/29,Dell,Lucknow,Compliant
+A0405,Printer,Mansi Dixit,Finance,03/02/19,03/01/22,Assigned,Low,5054.67,,Cisco,Remote,Compliant
+A0406,Monitor,Neeraj Shukla,Engineering,10/12/24,,Under Review,High,5311.58,,ASUS,Chennai,Non-Compliant
+A0407,Tablet,Muskan Patel,Administration,03/01/25,02/29/28,In Maintenance,Low,11663.27,11/18/29,Lenovo,Chennai,Compliant
+A0408,Desktop,Sakshi Dixit,Marketing,11/23/20,11/23/23,Assigned,Critical,,,Samsung,Pune,Non-Compliant
+A0409,MacBook,Simran Chauhan,Operations,06/13/20,06/13/21,Assigned,Low,,06/15/27,IBM,Gurugram,Compliant
+A0410,Laptop,,Security,01/04/18,01/03/22,Available,Medium,16359.42,,Ubiquiti,Indore,Compliant
+A0411,Access Point,Gaurav Kaur,Marketing,01/22/24,01/21/28,Retired,Medium,,09/14/28,Epson,Prayagraj,Compliant
+A0412,Desktop,Ujjwal Awasthi,Accounts,02/05/22,02/04/25,Under Review,High,11661.07,,Synology,Kanpur,Non-Compliant
+A0413,NAS,Rahul Reddy,Accounts,03/14/19,03/13/22,Assigned,Low,8657.6,07/19/29,Microsoft,Indore,Compliant
+A0414,NAS,,Operations,08/09/23,08/08/27,Decommissioned,Low,,02/03/26,HP,Prayagraj,Compliant
+A0415,Monitor,,IT,02/21/23,02/20/28,Decommissioned,Low,8360.93,,Ubiquiti,Lucknow,Non-Compliant
+A0416,MacBook,,Security,11/12/25,11/12/26,Lost,Critical,,,Fortinet,Remote,Non-Compliant
+A0417,Router,Sameer Yadav,Production,04/13/19,04/11/24,In Maintenance,High,11229.08,,Samsung,Jaipur,Pending Review
+A0418,Monitor,Yash Yadav,Accounts,08/10/21,08/10/23,In Maintenance,Low,,04/29/29,HPE,Pune,Compliant
+A0419,UPS,Priya Yadav,Legal,07/11/24,,Assigned,Medium,12636.39,,Ubiquiti,Delhi,Compliant
+A0420,Laptop,Ankit Awasthi,Finance,12/04/25,12/03/28,Assigned,Medium,4345.96,09/01/28,HPE,Hyderabad,Compliant
+A0421,Router,Ritu Saxena,Procurement,01/08/20,01/06/25,In Maintenance,Low,8228.79,07/08/29,Cisco,Noida,Compliant
+A0422,Workstation,Sumit Chaudhary,Operations,09/10/23,09/09/25,In Maintenance,Medium,,,Ubiquiti,Indore,Compliant
+A0423,Router,Jatin Mehta,HR,08/10/18,08/09/21,In Maintenance,High,15803.66,,HP,Noida,Compliant
+A0424,Desktop,,Security,04/30/18,04/30/19,Available,Low,,,HPE,Bengaluru,Compliant
+A0425,Projector,,IT,02/06/19,02/05/23,Decommissioned,Medium,2250.01,02/09/28,HPE,Mumbai,Compliant
+A0426,Switch,Suman Kaur,Security,05/06/22,05/05/26,In Maintenance,Low,9186.29,07/18/29,HP,Chennai,Compliant
+A0427,Server,,Operations,12/03/19,12/02/21,Retired,Low,,05/21/29,Synology,Hyderabad,Compliant
+A0428,Printer,,Marketing,06/05/20,06/04/24,Retired,Low,16459.76,,HPE,Ahmedabad,Compliant
+A0429,Firewall,Parth Das,Security,06/07/24,06/06/28,Under Review,High,60010.72,03/24/26,APC,Prayagraj,At Risk
+A0430,MacBook,Mayank Verma,Customer Support,07/22/23,07/20/28,Decommissioned,Low,14274.04,11/20/29,Microsoft,Delhi,Compliant
+A0431,Laptop,Amisha Kaur,Administration,11/20/25,11/19/30,In Maintenance,Low,8776.68,02/19/26,ASUS,Patna,Non-Compliant
+A0432,IP Phone,Rakesh Kapoor,Engineering,04/26/22,04/25/25,In Maintenance,Medium,11416.88,,Cisco,Delhi,Compliant
+A0433,Biometric Device,Rohit Gupta,Security,10/10/23,10/09/26,Assigned,Low,7247.62,08/16/26,Synology,Delhi,Compliant
+A0434,Thin Client,,Engineering,10/03/21,10/03/22,Decommissioned,Low,10691.23,04/03/29,IBM,Bhopal,Compliant
+A0435,Access Point,Pallavi Awasthi,Editorial,11/15/21,11/14/26,Assigned,Medium,,,Synology,Kolkata,Compliant
+A0436,IP Phone,Vikas Khan,Procurement,02/11/20,02/10/24,Assigned,High,3092.77,,Apple,Pune,At Risk
+A0437,Scanner,Ananya Singh,Operations,09/09/19,09/07/24,In Maintenance,Medium,11659.24,02/16/26,Brother,Varanasi,Compliant
+A0438,IP Phone,Vansh Verma,Engineering,02/14/20,,In Maintenance,Low,8034.5,04/21/27,Canon,Indore,Compliant
+A0439,Barcode Scanner,Aditya Tripathi,Accounts,12/29/22,12/28/27,In Maintenance,Low,2990.19,,Epson,Kanpur,Compliant
+A0440,Server,Sakshi Malhotra,Sales,12/08/24,12/07/29,Assigned,Medium,63753.22,,Acer,Pune,Compliant
+A0441,Firewall,Zeeshan Sharma,Operations,06/11/24,,Assigned,Medium,,,Canon,Patna,Compliant
+A0442,Server,Hemant Nair,Sales,05/20/21,,Available,High,58796.27,,Acer,Lucknow,Compliant
+A0443,Thin Client,Prakash Mehta,Legal,04/26/23,04/24/28,Assigned,Low,13873.24,03/03/29,Ubiquiti,Kanpur,Compliant
+A0444,Server,,Accounts,07/04/22,07/03/24,Available,Low,47570.58,07/09/26,IBM,Bengaluru,Compliant
+A0445,Laptop,,Operations,07/13/25,07/12/30,Available,High,11207.34,10/01/28,Brother,Prayagraj,Pending Review
+A0446,Server,,Engineering,03/08/22,,Retired,Low,36190.32,,Fortinet,Varanasi,Compliant
+A0447,IP Phone,Navya Bajpai,Editorial,03/04/26,03/03/28,Assigned,Low,,05/09/29,APC,Jaipur,Compliant
+A0448,Printer,Rahul Reddy,Security,12/29/18,,Under Review,Critical,4672.75,,Acer,Bengaluru,Pending Review
+A0449,Router,Sonal Roy,Production,07/03/23,,Assigned,Medium,14422.75,04/13/29,Dell,Mumbai,Compliant
+A0450,Scanner,Bhavna Das,Editorial,05/24/19,05/23/22,Under Review,High,8503.84,,Apple,Chennai,Non-Compliant
+A0451,MacBook,Pankaj Patel,Operations,07/08/24,07/07/28,In Maintenance,High,14626.75,07/10/29,APC,Ahmedabad,Compliant
+A0452,Laptop,Sakshi Dixit,Production,08/22/19,08/21/21,Assigned,High,8015.64,04/19/26,HP,Kolkata,Compliant
+A0453,Tablet,Raj Das,Legal,10/06/23,10/05/25,In Maintenance,High,8383.83,05/11/29,Epson,Chennai,Pending Review
+A0454,UPS,,Operations,08/12/19,,Available,Low,10213.08,,Apple,Bengaluru,At Risk
+A0455,Server,Payal Khanna,Legal,04/07/24,04/06/29,Assigned,Low,57941.47,12/30/29,Lenovo,Noida,Compliant
+A0456,Server,Yash Kapoor,Security,06/30/21,06/30/23,Assigned,Low,72907.8,05/08/29,Apple,Hyderabad,Compliant
+A0457,Server,Shivam Saxena,Production,06/13/21,,In Maintenance,Medium,,,Lenovo,Lucknow,At Risk
+A0458,MacBook,,Customer Support,05/15/18,05/14/23,Available,Low,,08/18/28,Dell,Noida,Compliant
+A0459,Monitor,Shashank Sethi,Security,01/27/20,01/26/21,In Maintenance,High,8505.68,,Brother,Pune,Compliant
+A0460,Workstation,,Customer Support,05/24/24,,Decommissioned,Medium,10879.27,01/29/26,Synology,Lucknow,Compliant
+A0461,Monitor,Aditi Rathore,Security,12/08/25,12/07/30,Assigned,High,1412.26,,HPE,Bengaluru,Compliant
+A0462,Workstation,Raghav Khan,IT,05/22/19,05/20/24,Assigned,Medium,10718.6,,Canon,Indore,Compliant
+A0463,Monitor,Yogesh Kapoor,Marketing,09/15/25,09/14/29,Assigned,Low,8872.18,,Ubiquiti,Patna,At Risk
+A0464,Router,Payal Pandey,Finance,07/15/25,,Under Review,Critical,3861.23,09/10/29,Apple,Pune,At Risk
+A0465,Printer,Yash Kapoor,Sales,03/31/20,03/30/24,Under Review,Critical,16229.21,,IBM,Prayagraj,Pending Review
+A0466,UPS,Navya Bajpai,Administration,06/08/23,06/07/25,In Maintenance,Medium,,08/10/26,Acer,Lucknow,Compliant
+A0467,Monitor,Bharat Chauhan,Engineering,08/03/23,08/02/25,Assigned,Medium,1798.26,,Lenovo,Bhopal,Compliant
+A0468,MacBook,,Customer Support,08/02/23,08/01/26,Available,Low,14312.42,01/12/29,Apple,Prayagraj,Compliant
+A0469,IP Phone,,Sales,05/28/18,,Retired,Low,4894.15,,Acer,Kolkata,Compliant
+A0470,NAS,,Administration,07/03/23,07/01/28,Decommissioned,Low,7580.11,09/01/28,Ubiquiti,Ahmedabad,Compliant
+A0471,NAS,Prakash Mehta,Procurement,08/05/21,,In Maintenance,Medium,13838.5,09/20/26,Canon,Prayagraj,Compliant
+A0472,Monitor,Shreya Arora,Marketing,08/15/22,08/14/24,Assigned,High,5536.52,,Epson,Noida,At Risk
+A0473,Projector,Karan Joshi,HR,06/03/18,06/02/22,Assigned,Medium,5532.52,,Canon,Prayagraj,Compliant
+A0474,Barcode Scanner,Sameer Yadav,Marketing,06/24/23,,Assigned,Medium,7790.14,,Epson,Patna,Compliant
+A0475,Access Point,Raj Das,IT,01/04/24,01/03/27,Available,Low,6329.4,,Lenovo,Ahmedabad,Non-Compliant
+A0476,Monitor,Bharat Chauhan,Procurement,05/09/24,05/08/28,Assigned,High,1151.62,,Epson,Varanasi,Pending Review
+A0477,Thin Client,Akash Pandey,Sales,10/26/20,10/25/24,Assigned,Low,,01/26/29,ASUS,Ahmedabad,Non-Compliant
+A0478,MacBook,Alok Mishra,IT,01/02/21,01/01/26,In Maintenance,Low,11035.92,06/07/28,Fortinet,Mumbai,Compliant
+A0479,Firewall,Ananya Chaudhary,HR,08/08/22,08/08/23,Decommissioned,Low,26528.34,04/24/28,Microsoft,Prayagraj,Compliant
+A0480,Firewall,Abhishek Roy,Operations,10/02/20,10/02/23,Assigned,High,36651.43,02/20/29,ASUS,Chennai,At Risk
+A0481,Server,Dev Chaudhary,Finance,05/21/25,05/21/26,Assigned,High,8872.91,09/22/28,Epson,Delhi,Compliant
+A0482,Access Point,Sahil Malhotra,Security,06/14/22,06/13/24,Assigned,Low,7753.6,,APC,Chennai,Compliant
+A0483,MacBook,Yash Yadav,Security,07/07/21,07/06/26,Assigned,Low,3661.12,04/29/27,IBM,Gurugram,Compliant
+A0484,Access Point,,Editorial,12/26/23,12/25/24,Retired,Medium,10399.71,,Acer,Patna,At Risk
+A0485,MacBook,Divya Tripathi,Engineering,03/28/18,03/27/23,Assigned,Low,12084.65,,Microsoft,Chennai,At Risk
+A0486,Thin Client,Tarun Patel,Marketing,09/07/25,,Assigned,Low,13691.94,06/25/28,IBM,Kolkata,Pending Review
+A0487,Printer,,Security,05/11/20,05/11/22,Retired,Medium,18057.2,07/17/29,IBM,Delhi,At Risk
+A0488,MacBook,Pallavi Awasthi,Administration,01/17/26,01/17/27,Decommissioned,Medium,1462.32,12/01/29,Synology,Jaipur,Compliant
+A0489,IP Phone,Sonal Rathore,Engineering,03/12/25,03/11/29,Assigned,Low,,10/06/26,Lenovo,Noida,Compliant
+A0490,Router,Naina Singh,IT,08/30/24,08/30/27,Available,High,17499.2,10/01/26,Cisco,Delhi,Compliant
+A0491,Access Point,Sneha Pandey,Sales,05/25/24,05/25/25,Assigned,Low,3816.26,08/18/29,IBM,Pune,Compliant
+A0492,Desktop,Nisha Tripathi,Marketing,09/04/19,,In Maintenance,Medium,,03/07/29,Fortinet,Indore,Compliant
+A0493,Monitor,,IT,12/26/20,12/25/24,Decommissioned,Low,2256.15,,Epson,Bengaluru,Pending Review
+A0494,Access Point,Madhav Khan,HR,04/28/18,04/27/21,Assigned,Medium,4100.61,,Lenovo,Lucknow,Compliant
+A0495,MacBook,Mayank Verma,HR,09/14/25,09/13/29,Retired,Low,1881.55,05/08/29,Microsoft,Indore,Compliant
+A0496,UPS,Jatin Mehta,Procurement,01/22/18,01/21/23,Under Review,High,13753.98,,HP,Ahmedabad,Pending Review
+A0497,Router,Mansi Reddy,Editorial,10/21/21,10/21/23,Assigned,Low,11390.31,,Acer,Indore,Compliant
+A0498,Scanner,Tanya Pandey,Engineering,03/04/21,03/03/24,Assigned,Low,3754.09,,Canon,Indore,At Risk
+A0499,Server,,Legal,12/08/22,,Retired,Low,,,ASUS,Gurugram,Compliant
+A0500,Access Point,Pooja Khan,Operations,06/17/18,06/16/23,Under Review,High,12764.66,,Brother,Delhi,Non-Compliant

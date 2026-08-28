@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: it-asset-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-it_asset_management}
+      POSTGRES_USER: ${POSTGRES_USER:-itasset}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-itasset_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - it_asset_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-itasset} -d ${POSTGRES_DB:-it_asset_management}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  it_asset_pgdata:

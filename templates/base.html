@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}IT Asset Management{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'assets/app.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"></script>
+</head><body>
+<div class="app-shell">
+<aside class="sidebar"><div class="brand"><div class="brand-icon">▣</div><div><b>IT Asset</b><span>Management</span></div></div>
+<nav>
+  <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>⌂</span> Dashboard</a>
+  <div class="nav-label">ASSET MANAGEMENT</div>
+  <a class="nav-link" href="{% url 'asset_list' %}"><span>▣</span> Assets</a>
+  <a class="nav-link" href="{% url 'maintenance_list' %}"><span>⚒</span> Maintenance</a>
+  <a class="nav-link" href="{% url 'ticket_list' %}"><span>◈</span> Support Tickets</a>
+  <div class="nav-label">PEOPLE</div>
+  <a class="nav-link" href="{% url 'employee_list' %}"><span>◉</span> Employees</a>
+  <div class="nav-label">INSIGHTS</div>
+  <a class="nav-link" href="{% url 'report' %}"><span>▥</span> Reports</a>
+  <a class="nav-link" href="{% url 'audit_log' %}"><span>☷</span> Audit Logs</a>
+  <div class="nav-label">SYSTEM</div>
+  <a class="nav-link" href="/admin/"><span>⚙</span> Administration</a>
+</nav>
+<div class="sidebar-foot">IT Asset Management<br><small>PostgreSQL edition</small></div></aside>
+<main class="main"><header class="topbar"><button class="mobile-menu">☰</button><div class="search">⌕ <input placeholder="Search assets, employees, tickets..." onkeydown="if(event.key==='Enter') window.location='{% url 'asset_list' %}?q='+encodeURIComponent(this.value)"></div><div class="top-actions"><span class="icon-btn">◔</span><span class="icon-btn">?</span><div class="user-menu"><div class="avatar">{{ request.user.username|first|upper }}</div><div><b>{{ request.user.get_full_name|default:request.user.username }}</b><span>Administrator</span></div><a href="{% url 'logout' %}" class="logout">Logout</a></div></div></header>
+<section class="content">{% if messages %}{% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}{% block content %}{% endblock %}</section></main></div>
+<script src="{% static 'assets/app.js' %}"></script>{% block scripts %}{% endblock %}</body></html>
