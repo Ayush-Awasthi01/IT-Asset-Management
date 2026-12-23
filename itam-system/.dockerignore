@@ -1,5 +1,6 @@
 # Python / virtualenv
 .venv/
+.venv-next/
 venv/
 __pycache__/
 *.py[cod]

@@ -37,7 +37,7 @@ class BaseForm(FlaskForm):
 
 class LoginForm(FlaskForm):
     username = StringField("Username or email", validators=[DataRequired(), Length(max=255)])
-    password = PasswordField("Password", validators=[DataRequired()])
+    password = PasswordField("Password", validators=[DataRequired(), Length(max=256)])
     remember = BooleanField("Remember me")
     submit = SubmitField("Sign in")
 
@@ -166,7 +166,14 @@ class AssetForm(BaseForm):
     operating_system = StringField("Operating system", validators=[Optional(), Length(max=160)])
     mac_address = StringField("MAC address", validators=[Optional(), Length(max=80)])
     hostname = StringField("Hostname", validators=[Optional(), Length(max=160)])
-    ip_address = StringField("IP address", validators=[Optional(), Length(max=80)])
+    ip_address = StringField("IP address", validators=[Optional(), Length(max=45)])
+
+    def validate_ip_address(self, field):
+        from app.network import normalize_ip
+        try:
+            field.data = normalize_ip(field.data)
+        except ValueError:
+            raise ValidationError("Enter a valid IPv4 or IPv6 address.")
     purchase_date = DateField("Purchase date", validators=[Optional()])
     purchase_price = DecimalField("Purchase price", validators=[Optional()], places=2)
     vendor = StringField("Vendor", validators=[Optional(), Length(max=160)])

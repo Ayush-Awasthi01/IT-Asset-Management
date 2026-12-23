@@ -27,6 +27,11 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest
+      - name: Report dependency advisories
+        continue-on-error: true
+        run: |
+          python -m pip freeze > "$RUNNER_TEMP/assetops.txt"
+          pipx run pip-audit --no-deps --disable-pip -r "$RUNNER_TEMP/assetops.txt"
       - name: Check PostgreSQL migration chain
         env:
           DATABASE_URL: postgresql://postgres:ephemeral-ci@localhost:5432/postgres

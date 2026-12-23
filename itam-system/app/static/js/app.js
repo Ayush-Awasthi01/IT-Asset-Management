@@ -191,3 +191,12 @@
     initAutoDismiss();
   });
 })();
+
+document.querySelectorAll('[data-print]').forEach(button => button.addEventListener('click', () => window.print()));
+document.querySelector('[data-reveal]')?.addEventListener('click', function () {
+  const input = document.querySelector('#password');
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  this.firstElementChild.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+});

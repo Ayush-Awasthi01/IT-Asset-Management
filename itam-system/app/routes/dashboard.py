@@ -70,6 +70,7 @@ def search():
                 | (Asset.serial_number.ilike(pattern))
                 | Asset.current_unit.has(Unit.name.ilike(pattern))
                 | Asset.current_location.has(Location.name.ilike(pattern))
+                | Asset.ip_address.ilike(pattern)
                 | (Asset.hostname.ilike(pattern))
                 | (Asset.mac_address.ilike(pattern))
             )

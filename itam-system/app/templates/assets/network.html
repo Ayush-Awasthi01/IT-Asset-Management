@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}IP assignments{% endblock %}
+{% block content %}
+<div class="page-header"><div><div class="eyebrow">Network inventory</div><h1>IP assignments</h1></div>
+<a class="btn btn-outline-secondary" href="{{ url_for('assets.index') }}">Asset register</a></div>
+<div class="row g-3 mb-4">{% for key,label in [('all','All devices'),('assigned','With IP'),('missing','Without IP'),('duplicates','Possible conflicts')] %}
+<div class="col-6 col-xl-3"><a class="surface d-block {{ 'border border-primary' if mode==key }}" href="{{ url_for('network.index',mode=key) }}"><span class="text-secondary">{{ label }}</span><strong class="d-block fs-3">{{ counts[key] }}</strong></a></div>{% endfor %}</div>
+<section class="surface">
+<form class="d-flex gap-2 mb-3"><input type="hidden" name="mode" value="{{ mode }}"><input class="form-control" name="q" maxlength="120" aria-label="Search IP assignments" placeholder="IP, device, MAC, employee, unit or location" value="{{ term }}"><button class="btn btn-primary">Search</button></form>
+<p class="small text-secondary">These addresses come from asset records. Repeated IPs in the same unit are flagged for review. Check the subnet before making changes.</p>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>IP address</th><th>Device</th><th>Assigned to</th><th>Unit / location</th><th>Status</th></tr></thead>
+<tbody>{% for a in pagination.items %}<tr><td><strong class="font-monospace">{{ a.ip_address or 'Unassigned' }}</strong>
+{% if a.id in flagged %}<span class="badge text-bg-warning">Repeated</span>{% endif %}
+{% if current_user.has_permission('assets.manage') %}<details><summary class="text-primary small">{{ 'Edit' if a.ip_address else 'Assign IP' }}</summary>
+<form class="mt-2" method="post" action="{{ url_for('network.update',asset_id=a.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="previous" value="{{ a.ip_address or '' }}">
+<input name="ip_address" aria-label="IP for {{ a.asset_id }}" class="form-control" maxlength="45" value="{{ a.ip_address or '' }}" placeholder="IPv4 or IPv6">
+<small>Clear to release.</small> <button class="btn btn-sm btn-primary">Save</button></form></details>{% endif %}</td>
+<td><a href="{{ url_for('assets.detail',asset_id=a.id) }}">{{ a.asset_id }}</a> {{ a.hostname or '' }}<br><small>{{ a.mac_address or a.asset_tag }}</small></td>
+<td>{{ a.current_employee.full_name if a.current_employee else '—' }}</td><td>{{ a.current_unit.name if a.current_unit else '—' }}<br><small>{{ a.current_location.display_name() if a.current_location else '' }}</small></td><td>{{ a.current_status }}</td></tr>
+{% else %}<tr><td colspan="5">No matching devices. <a href="{{ url_for('assets.index') }}">View assets</a></td></tr>{% endfor %}</tbody></table></div>
+{% include "partials/pagination.html" %}</section>{% endblock %}

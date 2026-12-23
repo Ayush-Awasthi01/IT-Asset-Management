@@ -13,7 +13,7 @@
 </div>
 <section class="surface">
   <form class="toolbar" method="get">
-    <div class="search-control"><i class="bi bi-search"></i><input name="q" value="{{ search }}" placeholder="Search ID, tag, serial, hostname, MAC"></div>
+    <div class="search-control"><i class="bi bi-search"></i><input name="q" value="{{ search }}" placeholder="Search ID, tag, serial, IP, hostname, MAC"></div>
     <select class="form-select w-auto" name="status">
       <option value="">All statuses</option>
       {% for option in ["Available", "Assigned", "Reserved", "Under Repair", "Lost", "Damaged", "Retired", "Disposed", "In Transit"] %}

@@ -93,6 +93,7 @@ def edit_user(user_id):
     configure_scope(form)
     form.role_id.choices = role_choices()
     if form.validate_on_submit():
+        user.revoke_sessions()
         old = snapshot(user, ["username", "email", "role_id", "active"])
         user.username = form.username.data.strip()
         user.email = form.email.data.strip().lower()
@@ -152,6 +153,8 @@ def edit_role(role_id):
         old = {"name": role.name, "permissions": [permission.name for permission in role.permissions]}
         if role.name not in {"Unit Manager", "Super Admin"}:
             role.name = form.name.data.strip()
+        for member in role.users:
+            member.revoke_sessions()
         role.description = form.description.data
         role.permissions = Permission.query.filter(Permission.id.in_(form.permissions.data)).all()
         log_action("Role updated", "Role", role.name, old_value=old, new_value={"permissions": [p.name for p in role.permissions]}, user=current_user)

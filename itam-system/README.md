@@ -1,5 +1,11 @@
 # Enterprise IT Asset Management System (ITAM)
 
+See the [security review](SECURITY-REVIEW.md) for the assessment, verified controls and remaining production work.
+
+Open **IP assignments** to search recorded IPv4 and IPv6 addresses by device, employee or location. Asset managers can assign or clear an address. Repeated addresses within the same unit are review flags. The app does not discover devices or configure DHCP. The address follows its asset when custody changes.
+
+On the existing Windows preview use `.venv-next\Scripts\python.exe` for the updated packages. Use the ignored `instance/migration.env` only for schema migrations and `instance/preview.env` for the runtime account. Grant the runtime role only the permissions required for any new tables. Do not copy local credentials to other environments.
+
 A Flask IT Asset Management System for tracking the full lifecycle of
 IT assets across companies, units, and locations — from purchase and assignment
 through returns, transfers, repairs, and disposal. Built with Flask, SQLAlchemy,

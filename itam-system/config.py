@@ -1,5 +1,6 @@
 import os
 import secrets
+from datetime import timedelta
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -16,7 +17,7 @@ class Config:
     REMEMBER_COOKIE_HTTPONLY = True
     REMEMBER_COOKIE_SAMESITE = "Lax"
     SQLALCHEMY_DATABASE_URI = (
-        os.environ.get("DATABASE_URL")
+        os.getenv("DATABASE_URL", "").replace("postgresql://", "postgresql+psycopg2://", 1)
         or f"sqlite:///{BASE_DIR / 'instance' / 'itam-dev.sqlite'}"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
@@ -30,6 +31,10 @@ class Config:
     MAIL_USE_TLS = os.environ.get("MAIL_USE_TLS", "true").lower() in {"1", "true", "yes"}
     DEFAULT_ADMIN_PASSWORD = os.getenv("DEFAULT_ADMIN_PASSWORD")
     SESSION_COOKIE_HTTPONLY = True
+    PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
+    REMEMBER_COOKIE_DURATION = timedelta(hours=8)
+    MAX_FORM_MEMORY_SIZE = 256 * 1024
+    MAX_FORM_PARTS = 100
     SESSION_COOKIE_SAMESITE = "Lax"
 
 

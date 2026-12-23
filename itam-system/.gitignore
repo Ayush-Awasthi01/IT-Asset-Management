@@ -14,6 +14,7 @@ uploads/*
 *.db
 *.sqlite
 .venv/
+.venv-next/
 venv/
 dist/
 build/

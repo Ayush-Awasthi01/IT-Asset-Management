@@ -29,6 +29,7 @@ def index():
                 Asset.asset_id.ilike(pattern),
                 Asset.asset_tag.ilike(pattern),
                 Asset.serial_number.ilike(pattern),
+                Asset.ip_address.ilike(pattern),
                 Asset.hostname.ilike(pattern),
                 Asset.mac_address.ilike(pattern),
             )
@@ -88,9 +89,12 @@ def edit(asset_id):
         if (form.current_status.data != asset.current_status and (asset.active_assignment or asset.current_status == "Under Repair" or form.current_status.data == "Assigned")) or (asset.current_unit_id, asset.current_location_id) != (form.current_unit_id.data, form.current_location_id.data):
             flash("Use the assignment, transfer or repair workflow for this change.", "warning")
             return redirect(url_for("assets.detail", asset_id=asset.id))
+        previous = asset.ip_address
         old = snapshot(asset, ["asset_id", "asset_tag", "serial_number", "current_status", "current_unit_id", "current_location_id"])
         apply_asset_form(asset, form)
         try:
+            from app.network import record_change
+            record_change(asset, previous)
             log_action("Asset updated", "Asset", asset.asset_id, old_value=old, new_value=snapshot(asset, ["asset_id", "asset_tag", "serial_number", "current_status", "current_unit_id", "current_location_id"]), user=current_user)
             db.session.commit()
             flash("Asset updated.", "success")
@@ -144,7 +148,7 @@ def apply_asset_form(asset, form):
     asset.operating_system = form.operating_system.data
     asset.mac_address = form.mac_address.data
     asset.hostname = form.hostname.data
-    asset.ip_address = form.ip_address.data
+    asset.ip_address = form.ip_address.data or None
     asset.purchase_date = form.purchase_date.data
     asset.purchase_price = form.purchase_price.data
     asset.vendor = form.vendor.data

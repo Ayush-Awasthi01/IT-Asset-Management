@@ -5,6 +5,7 @@
   {% endif %}
   {% if current_user.has_permission('assets.view') or current_user.has_permission('assets.manage') %}
     <a class="nav-link" href="{{ url_for('assets.index') }}"><i class="bi bi-laptop"></i><span>Assets</span></a>
+    <a class="nav-link" href="{{ url_for('network.index') }}"><i class="bi bi-diagram-2"></i><span>IP assignments</span></a>
     <a class="nav-link" href="{{ url_for('workflows.assignments') }}"><i class="bi bi-person-check"></i><span>Assignments</span></a>
     <a class="nav-link" href="{{ url_for('workflows.returns') }}"><i class="bi bi-arrow-return-left"></i><span>Returns</span></a>
     <a class="nav-link" href="{{ url_for('workflows.transfers') }}"><i class="bi bi-arrow-left-right"></i><span>Transfers</span></a>

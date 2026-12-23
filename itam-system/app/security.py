@@ -43,9 +43,17 @@ def scope_queries(state):
 def install(app):
     @app.before_request
     def guard():
+        if any(len(key)>80 or len(value)>256 for key,value in request.args.items(multi=True)):
+            abort(400)
         if request.endpoint in {"static", "health", "auth.logout", "auth.password"}:
             return
+        if not current_user.is_authenticated:
+            if request.endpoint not in {"auth.root", "auth.login", None}:
+                return app.login_manager.unauthorized()
+            return
         if current_user.is_authenticated:
+            if request.endpoint in {"admin.users","admin.edit_user","admin.roles","admin.edit_role"} and current_user.role.name != "Super Admin":
+                abort(403)
             if current_user.must_change_password:
                 return redirect(url_for("auth.password"))
             if current_user.role.name == "Unit Manager":
@@ -55,6 +63,14 @@ def install(app):
 
     @app.after_request
     def protect(response):
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; "
+            "frame-ancestors 'none'; form-action 'self'; connect-src 'self'"
+        )
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        if request.is_secure:
+            response.headers["Strict-Transport-Security"] = "max-age=86400"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "same-origin"
@@ -79,7 +95,7 @@ def install(app):
         if filename.startswith("employee-photos/"):
             if not current_user.has_permission("employees.view"):
                 abort(403)
-            Employee.query.filter(Employee.profile_photo.in_([key, key.replace("/", chr(92))])).first_or_404()
+            Employee.query.filter_by(is_deleted=False).filter(Employee.profile_photo.in_([key, key.replace("/", chr(92))])).first_or_404()
         else:
             if not current_user.has_permission("assets.view"):
                 abort(403)

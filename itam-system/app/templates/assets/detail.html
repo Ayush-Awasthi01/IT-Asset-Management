@@ -47,6 +47,7 @@
             <dt>Storage</dt><dd>{{ asset.storage or "" }}</dd>
             <dt>OS</dt><dd>{{ asset.operating_system or "" }}</dd>
             <dt>Hostname</dt><dd>{{ asset.hostname or "" }}</dd>
+            <dt>IP address</dt><dd><a href="{{ url_for('network.index', q=asset.asset_id) }}">{{ asset.ip_address or "Unassigned" }}</a></dd>
             <dt>MAC</dt><dd>{{ asset.mac_address or "" }}</dd>
           </dl>
         </section>

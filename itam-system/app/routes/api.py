@@ -14,7 +14,14 @@ bp = Blueprint("api", __name__)
 
 def payload():
     data = request.get_json()
-    if not isinstance(data, dict) or "current_status" in data or "status" in data:
+    allowed = {
+        "api.create_asset": {"asset_id","asset_tag","serial_number","category_id","brand","model"},
+        "api.update_asset": {"asset_tag","serial_number","brand","model","hostname","mac_address"},
+        "api.api_assign": {"asset_id","employee_id","unit_id","location_id"},
+        "api.api_return": {"asset_id","condition","remarks"},
+        "api.api_transfer": {"asset_id","new_employee_id","new_unit_id","new_location_id","reason"},
+    }
+    if not isinstance(data, dict) or not data or data.keys() - allowed[request.endpoint]:
         abort(400)
     for field, value in data.items():
         if field.endswith("_id") and not (field == "asset_id" and request.endpoint == "api.create_asset"):
@@ -178,6 +185,7 @@ def asset_json(asset, include_history=False):
         "asset_id": asset.asset_id,
         "asset_tag": asset.asset_tag,
         "serial_number": asset.serial_number,
+        "ip_address": asset.ip_address,
         "status": asset.current_status,
         "category": asset.category.name if asset.category else None,
         "brand": asset.brand,

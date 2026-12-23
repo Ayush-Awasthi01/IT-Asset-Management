@@ -16,7 +16,7 @@ def create_app(config_object=None):
 
     if config_object is None:
         env = os.environ.get("FLASK_ENV", "development")
-        config_object = config_by_name.get(env, config_by_name["development"])
+        config_object = config_by_name[env]
 
     app.config.from_object(config_object)
     if app.config.get("PRODUCTION"):
@@ -36,8 +36,12 @@ def create_app(config_object=None):
 
     @login_manager.user_loader
     def load_user(user_id):
-        user = db.session.get(User, int(user_id))
-        return user if user and user.active else None
+        from secrets import compare_digest
+        identity, _, key = user_id.partition(":")
+        if not identity.isdecimal() or len(identity) > 10 or not key:
+            return None
+        user = db.session.get(User, int(identity))
+        return user if user and user.active and user.session_key and compare_digest(user.session_key, key) else None
 
     register_blueprints(app)
     register_error_handlers(app)
@@ -60,6 +64,8 @@ def register_blueprints(app):
     from .routes.reports import bp as reports_bp
     from .routes.workflows import bp as workflows_bp
 
+    from .network import bp as network_bp
+    app.register_blueprint(network_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(employees_bp)

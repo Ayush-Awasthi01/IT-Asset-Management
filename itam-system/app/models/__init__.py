@@ -90,6 +90,14 @@ class Document(db.Model):
 
 
 class User(db.Model, UserMixin, TimestampMixin):
+    session_key = db.Column(db.String(64))
+
+    def revoke_sessions(self):
+        from secrets import token_hex
+        self.session_key = token_hex(32)
+
+    def get_id(self):
+        return f"{self.id}:{self.session_key}"
     unit_id = db.Column(db.Integer, db.ForeignKey("units.id"))
     must_change_password = db.Column(db.Boolean, default=False, nullable=False)
     __tablename__ = "users"
@@ -108,6 +116,7 @@ class User(db.Model, UserMixin, TimestampMixin):
         return self.active
 
     def set_password(self, password):
+        self.revoke_sessions()
         self.password_hash = generate_password_hash(password)
 
     def check_password(self, password):

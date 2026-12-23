@@ -48,13 +48,16 @@ def import_workbook(kind, file_storage, actor=None):
         with ZipFile(stream) as archive:
             if sum(i.file_size for i in archive.infolist()) > 32 * 1024 * 1024:
                 raise ValueError()
-        workbook = load_workbook(stream, data_only=True, read_only=True)
-        if (workbook.active.max_row or 0) > 10001 or (workbook.active.max_column or 0) > 50:
+        workbook = load_workbook(stream, data_only=True, read_only=True, keep_links=False)
+        if not workbook.active or not 0 < (workbook.active.max_row or 0) <= 10001 or not 0 < (workbook.active.max_column or 0) <= 50:
             raise ValueError()
+        try:
+            rows = list(workbook.active.iter_rows(values_only=True, max_row=workbook.active.max_row, max_col=workbook.active.max_column))
+        finally:
+            workbook.close()
     except (BadZipFile, InvalidFileException, KeyError, ValueError, OSError, ParseError):
         return {"successful": 0, "failed": 1, "duplicates": 0, "errors": ["Invalid workbook or size limit exceeded."]}
-    sheet = workbook.active
-    rows = list(sheet.iter_rows(values_only=True))
+
     if not rows:
         return {"successful": 0, "failed": 1, "duplicates": 0, "errors": ["Empty workbook."]}
     headers = [str(value).strip() for value in rows[0]]

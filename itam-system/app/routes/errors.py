@@ -12,7 +12,7 @@ def register_error_handlers(app):
         flash(str(error), "danger")
         return redirect(url_for("dashboard.index"))
 
-    for code in (400, 401, 403, 404, 409, 500):
+    for code in (400, 401, 403, 404, 409, 413, 429, 500):
         app.register_error_handler(code, _render_error)
 
 
