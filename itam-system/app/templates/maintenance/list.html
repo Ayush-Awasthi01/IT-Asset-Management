@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Maintenance{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Repair</div>
+    <h1>Maintenance</h1>
+  </div>
+  {% if current_user.has_permission('assets.manage') %}
+    <a class="btn btn-primary" href="{{ url_for('workflows.create_maintenance') }}"><i class="bi bi-tools"></i> New Repair</a>
+  {% endif %}
+</div>
+<section class="surface">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle data-table">
+      <thead><tr><th>Asset</th><th>Issue</th><th>Reported</th><th>Vendor</th><th>Engineer</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for row in records %}
+          <tr>
+            <td><a href="{{ url_for('assets.detail', asset_id=row.asset.id) }}">{{ row.asset.asset_id }}</a></td>
+            <td>{{ row.issue[:90] }}</td>
+            <td>{{ row.reported_date }}</td>
+            <td>{{ row.vendor or "" }}</td>
+            <td>{{ row.engineer or "" }}</td>
+            <td><span class="badge text-bg-{{ 'warning' if row.status == 'Open' else 'success' }}">{{ row.status }}</span></td>
+            <td class="text-end">
+              {% if row.status == 'Open' and current_user.has_permission('assets.manage') %}
+                <button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#complete{{ row.id }}"><i class="bi bi-check2-circle"></i></button>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-muted">No maintenance records.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% for row in records if row.status == 'Open' %}
+  <div class="modal fade" id="complete{{ row.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" method="post" action="{{ url_for('workflows.complete_repair', record_id=row.id) }}">
+        <div class="modal-header"><h5 class="modal-title">Complete Repair</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">{{ render_form_fields(complete_form, 1) }}</div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-success" type="submit">Complete</button></div>
+      </form>
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Operations</div>
+    <h1>Dashboard</h1>
+  </div>
+  <form method="get" class="ms-auto d-flex gap-2"><select class="form-select" name="unit" aria-label="Business unit"><option value="">All permitted units</option>{% for u in units %}<option value="{{ u.id }}" {% if filters.get("unit")|int == u.id %}selected{% endif %}>{{ u.name }}</option>{% endfor %}</select><button class="btn btn-outline-primary">Apply</button></form>
+  {% if current_user.has_permission("assets.manage") %}<a class="btn btn-primary" href="{{ url_for('workflows.create_assignment') }}"><i class="bi bi-person-check"></i> Assign Asset</a>{% endif %}
+</div>
+
+{% if recent.warranties %}
+<details class="surface mb-3"><summary><i class="bi bi-calendar-event me-2"></i>{{ recent.warranties|length }} warranties expire within 30 days</summary>
+{% for a in recent.warranties %}<div class="mt-2"><a href="{{ url_for('assets.detail', asset_id=a.id) }}">{{ a.asset_id }}</a> · {{ a.brand or "" }} {{ a.model or "" }} · {{ a.warranty_end_date }}</div>{% endfor %}</details>
+{% endif %}
+<div class="metric-grid">
+  {% set cards = [
+    ('Total Assets', stats.total_assets, 'bi-box-seam', 'primary'),
+    ('Assigned', stats.assigned, 'bi-person-check', 'success'),
+    ('Available', stats.available, 'bi-check-circle', 'info'),
+    ('Under Repair', stats.repair, 'bi-tools', 'warning'),
+    ('Lost', stats.lost, 'bi-exclamation-diamond', 'danger'),
+    ('Damaged', stats.damaged, 'bi-shield-exclamation', 'danger'),
+    ('Retired', stats.retired, 'bi-archive', 'muted'),
+    ('Employees', stats.total_employees, 'bi-people', 'primary'),
+    ('Active Employees', stats.active_employees, 'bi-person-heart', 'success'),
+    ('Resigned Employees', stats.resigned_employees, 'bi-person-dash', 'warning'),
+    ('Pending Returns', stats.pending_return_count, 'bi-arrow-return-left', 'danger')
+  ] %}
+  {% for label, value, icon, tone in cards %}
+    <div class="metric-card">
+      <div class="metric-icon text-{{ tone }}"><i class="bi {{ icon }}"></i></div>
+      <div>
+        <div class="metric-value">{{ value }}</div>
+        <div class="metric-label">{{ label }}</div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-12 col-xl-6">
+    <section class="surface">
+      <div class="surface-title">Asset Status</div>
+      <canvas class="chart-canvas" data-chart="doughnut" data-labels='{{ charts.by_status["labels"]|tojson }}' data-values='{{ charts.by_status["values"]|tojson }}'></canvas>
+    </section>
+  </div>
+  <div class="col-12 col-xl-6">
+    <section class="surface">
+      <div class="surface-title">Assets by Category</div>
+      <canvas class="chart-canvas" data-chart="bar" data-labels='{{ charts.by_category["labels"]|tojson }}' data-values='{{ charts.by_category["values"]|tojson }}'></canvas>
+    </section>
+  </div>
+  <div class="col-12 col-xl-4">
+    <section class="surface">
+      <div class="surface-title">Assets by Unit</div>
+      <canvas class="chart-canvas" data-chart="bar" data-labels='{{ charts.by_unit["labels"]|tojson }}' data-values='{{ charts.by_unit["values"]|tojson }}'></canvas>
+    </section>
+  </div>
+  <div class="col-12 col-xl-4">
+    <section class="surface">
+      <div class="surface-title">Assets by Location</div>
+      <canvas class="chart-canvas" data-chart="bar" data-labels='{{ charts.by_location["labels"]|tojson }}' data-values='{{ charts.by_location["values"]|tojson }}'></canvas>
+    </section>
+  </div>
+  <div class="col-12 col-xl-4">
+    <section class="surface">
+      <div class="surface-title">Employees by Department</div>
+      <canvas class="chart-canvas" data-chart="bar" data-labels='{{ charts.by_department["labels"]|tojson }}' data-values='{{ charts.by_department["values"]|tojson }}'></canvas>
+    </section>
+  </div>
+  <div class="col-12">
+    <section class="surface">
+      <div class="surface-title">Monthly Activity</div>
+      <canvas class="chart-canvas chart-wide" data-chart="line" data-labels='{{ charts.monthly_assignments["labels"]|tojson }}' data-series='{{ {"Assignments": charts.monthly_assignments["values"], "Returns": charts.monthly_returns["values"], "Transfers": charts.monthly_transfers["values"]}|tojson }}'></canvas>
+    </section>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-12 col-xl-6">
+    <section class="surface">
+      <div class="surface-title">Recent Assignments</div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle data-table">
+          <thead><tr><th>Asset</th><th>Employee</th><th>Date</th></tr></thead>
+          <tbody>
+            {% for row in recent.assignments %}
+              <tr><td>{{ row.asset.asset_id }}</td><td>{{ row.employee.full_name }}</td><td>{{ row.assignment_date }}</td></tr>
+            {% else %}
+              <tr><td colspan="3" class="text-muted">No assignments yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-12 col-xl-6">
+    <section class="surface">
+      <div class="surface-title">Recent Returns and Repairs</div>
+      <div class="activity-list">
+        {% for row in recent.returns %}
+          <a href="{{ url_for('assets.detail', asset_id=row.asset.id) }}" class="activity-item">
+            <span class="status-dot bg-info"></span>
+            <span>{{ row.asset.asset_id }} returned by {{ row.employee.full_name }}</span>
+            <small>{{ row.return_date }}</small>
+          </a>
+        {% endfor %}
+        {% for row in recent.repairs %}
+          <a href="{{ url_for('assets.detail', asset_id=row.asset.id) }}" class="activity-item">
+            <span class="status-dot bg-warning"></span>
+            <span>{{ row.asset.asset_id }} repair {{ row.status|lower }}</span>
+            <small>{{ row.reported_date }}</small>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

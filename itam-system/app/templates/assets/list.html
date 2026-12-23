@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Assets{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Inventory</div>
+    <h1>Assets</h1>
+  </div>
+  <a class="btn btn-outline-secondary ms-auto" href="{{ url_for('assets.index', labels=1, q=search, status=status) }}"><i class="bi bi-qr-code"></i> Print matching labels</a>
+  {% if current_user.has_permission('assets.manage') %}
+    <a class="btn btn-primary" href="{{ url_for('assets.create') }}"><i class="bi bi-plus-lg"></i> New Asset</a>
+  {% endif %}
+</div>
+<section class="surface">
+  <form class="toolbar" method="get">
+    <div class="search-control"><i class="bi bi-search"></i><input name="q" value="{{ search }}" placeholder="Search ID, tag, serial, hostname, MAC"></div>
+    <select class="form-select w-auto" name="status">
+      <option value="">All statuses</option>
+      {% for option in ["Available", "Assigned", "Reserved", "Under Repair", "Lost", "Damaged", "Retired", "Disposed", "In Transit"] %}
+        <option value="{{ option }}" {% if status == option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-outline-primary" type="submit"><i class="bi bi-funnel"></i> Filter</button>
+  </form>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle data-table">
+      <thead><tr><th>Asset</th><th>Category</th><th>Employee</th><th>Unit</th><th>Location</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for asset in pagination.items %}
+          <tr>
+            <td><strong>{{ asset.asset_id }}</strong><br><small>{{ asset.asset_tag }} | {{ asset.serial_number }}</small></td>
+            <td>{{ asset.category.name if asset.category else "" }}</td>
+            <td>{{ asset.current_employee.full_name if asset.current_employee else "" }}</td>
+            <td>{{ asset.current_unit.name if asset.current_unit else "" }}</td>
+            <td>{{ asset.current_location.display_name() if asset.current_location else "" }}</td>
+            <td><span class="badge status-badge status-{{ asset.current_status|lower|replace(' ', '-') }}">{{ asset.current_status }}</span></td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('assets.detail', asset_id=asset.id) }}"><i class="bi bi-eye"></i></a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-muted">No assets found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Accessories{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">Inventory</div><h1>Accessories</h1></div>
+</div>
+<div class="row g-4">
+  <div class="col-12 col-xl-4">
+    <section class="surface">
+      <div class="surface-title">New Accessory</div>
+      <form method="post" novalidate>
+        {{ render_form_fields(form, 1) }}
+        <button class="btn btn-primary w-100" type="submit">Save Accessory</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-12 col-xl-8">
+    <section class="surface">
+      <div class="surface-title">Tracked Accessories</div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle data-table">
+          <thead><tr><th>ID</th><th>Category</th><th>Serial</th><th>Linked Asset</th><th>Employee</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for row in accessories %}
+              <tr>
+                <td><strong>{{ row.accessory_id }}</strong></td>
+                <td>{{ row.category }}</td>
+                <td>{{ row.serial_number or "" }}</td>
+                <td>{{ row.current_asset.asset_id if row.current_asset else "" }}</td>
+                <td>{{ row.current_employee.full_name if row.current_employee else "" }}</td>
+                <td><span class="badge status-badge status-{{ row.status|lower|replace(' ', '-') }}">{{ row.status }}</span></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="6" class="text-muted">No accessories.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

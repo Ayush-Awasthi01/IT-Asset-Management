@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Master Data{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">Structure</div><h1>Companies, Units, Locations</h1></div>
+</div>
+<div class="row g-4">
+  <div class="col-12 col-xl-4">
+    <section class="surface">
+      <ul class="nav nav-pills mb-3" role="tablist">
+        {% for key, label in [('company','Company'),('unit','Unit'),('location','Location'),('department','Department'),('category','Category')] %}
+          <li class="nav-item" role="presentation"><button class="nav-link {% if loop.first %}active{% endif %}" data-bs-toggle="pill" data-bs-target="#{{ key }}" type="button">{{ label }}</button></li>
+        {% endfor %}
+      </ul>
+      <div class="tab-content">
+        {% for key, label in [('company','Company'),('unit','Unit'),('location','Location'),('department','Department'),('category','Category')] %}
+          <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="{{ key }}">
+            <form method="post" novalidate>
+              <input type="hidden" name="kind" value="{{ key }}">
+              {{ render_form_fields(forms[key], 1) }}
+              <button class="btn btn-primary w-100" type="submit">Save {{ label }}</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+  <div class="col-12 col-xl-8">
+    <section class="surface">
+      <div class="surface-title">Current Structure</div>
+      <div class="row g-3">
+        <div class="col-md-6"><h6>Companies</h6><ul class="clean-list">{% for row in companies %}<li>{{ row.name }}</li>{% endfor %}</ul></div>
+        <div class="col-md-6"><h6>Units</h6><ul class="clean-list">{% for row in units %}<li>{{ row.name }} <small>{{ row.company.name }}</small></li>{% endfor %}</ul></div>
+        <div class="col-md-6"><h6>Locations</h6><ul class="clean-list">{% for row in locations %}<li>{{ row.display_name() }} <small>{{ row.unit.name }}</small></li>{% endfor %}</ul></div>
+        <div class="col-md-6"><h6>Departments</h6><ul class="clean-list">{% for row in departments %}<li>{{ row.name }}</li>{% endfor %}</ul></div>
+        <div class="col-12"><h6>Categories</h6><div class="chip-row">{% for row in categories %}<span class="chip">{{ row.name }}</span>{% endfor %}</div></div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

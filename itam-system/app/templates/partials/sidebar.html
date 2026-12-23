@@ -1,0 +1,33 @@
+<nav class="nav flex-column w-100">
+  <a class="nav-link" href="{{ url_for('dashboard.index') }}"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+  {% if current_user.has_permission('employees.view') or current_user.has_permission('employees.manage') %}
+    <a class="nav-link" href="{{ url_for('employees.index') }}"><i class="bi bi-people"></i><span>Employees</span></a>
+  {% endif %}
+  {% if current_user.has_permission('assets.view') or current_user.has_permission('assets.manage') %}
+    <a class="nav-link" href="{{ url_for('assets.index') }}"><i class="bi bi-laptop"></i><span>Assets</span></a>
+    <a class="nav-link" href="{{ url_for('workflows.assignments') }}"><i class="bi bi-person-check"></i><span>Assignments</span></a>
+    <a class="nav-link" href="{{ url_for('workflows.returns') }}"><i class="bi bi-arrow-return-left"></i><span>Returns</span></a>
+    <a class="nav-link" href="{{ url_for('workflows.transfers') }}"><i class="bi bi-arrow-left-right"></i><span>Transfers</span></a>
+    <a class="nav-link" href="{{ url_for('workflows.maintenance') }}"><i class="bi bi-tools"></i><span>Maintenance</span></a>
+    {% if current_user.has_permission('assets.manage') %}<a class="nav-link" href="{{ url_for('admin.accessories') }}"><i class="bi bi-usb-symbol"></i><span>Accessories</span></a>{% endif %}
+  {% endif %}
+  {% if current_user.has_permission('reports.view') %}
+    <a class="nav-link" href="{{ url_for('reports.index') }}"><i class="bi bi-file-earmark-bar-graph"></i><span>Reports</span></a>
+  {% endif %}
+  {% if current_user.has_permission('imports.manage') %}
+    <a class="nav-link" href="{{ url_for('imports.index') }}"><i class="bi bi-file-earmark-arrow-up"></i><span>Imports</span></a>
+  {% endif %}
+  {% if current_user.has_permission('settings.manage') %}
+    <a class="nav-link" href="{{ url_for('admin.master_data') }}"><i class="bi bi-diagram-3"></i><span>Locations</span></a>
+    <a class="nav-link" href="{{ url_for('admin.settings') }}"><i class="bi bi-sliders"></i><span>Settings</span></a>
+  {% endif %}
+  {% if current_user.has_permission('users.manage') %}
+    <a class="nav-link" href="{{ url_for('admin.users') }}"><i class="bi bi-person-gear"></i><span>Users</span></a>
+  {% endif %}
+  {% if current_user.has_permission('roles.manage') %}
+    <a class="nav-link" href="{{ url_for('admin.roles') }}"><i class="bi bi-shield-lock"></i><span>Roles</span></a>
+  {% endif %}
+  {% if current_user.has_permission('audit.view') %}
+    <a class="nav-link" href="{{ url_for('admin.audit_logs') }}"><i class="bi bi-journal-text"></i><span>Audit Logs</span></a>
+  {% endif %}
+</nav>

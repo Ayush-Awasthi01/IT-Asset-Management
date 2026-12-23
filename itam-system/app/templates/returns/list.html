@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Returns{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Lifecycle</div>
+    <h1>Returns</h1>
+  </div>
+  {% if current_user.has_permission('assets.manage') %}
+    <a class="btn btn-primary" href="{{ url_for('workflows.create_return') }}"><i class="bi bi-arrow-return-left"></i> Record Return</a>
+  {% endif %}
+</div>
+<section class="surface">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle data-table">
+      <thead><tr><th>Asset</th><th>Employee</th><th>Date</th><th>Condition</th><th>Accessories</th><th>Remarks</th></tr></thead>
+      <tbody>
+        {% for row in returns %}
+          <tr>
+            <td><a href="{{ url_for('assets.detail', asset_id=row.asset.id) }}">{{ row.asset.asset_id }}</a></td>
+            <td>{{ row.employee.full_name }}</td>
+            <td>{{ row.return_date }}</td>
+            <td><span class="badge status-badge status-{{ row.condition|lower|replace(' ', '-') }}">{{ row.condition }}</span></td>
+            <td>{{ "Charger " if row.charger_returned else "" }}{{ "Bag " if row.bag_returned else "" }}{{ "Mouse " if row.mouse_returned else "" }}{{ "Keyboard" if row.keyboard_returned else "" }}</td>
+            <td>{{ row.remarks or "" }} {% if row.photos_path %}<a href="/{{ row.photos_path }}">Evidence</a>{% endif %}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-muted">No returns.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

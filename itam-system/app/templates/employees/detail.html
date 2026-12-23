@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}{{ employee.full_name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Employee</div>
+    <h1>{{ employee.full_name }}</h1>
+    {% if employee.profile_photo %}<a href="/{{ employee.profile_photo }}">Download profile photo</a>{% endif %}
+  </div>
+  <div class="action-row">
+    <a class="btn btn-outline-secondary" href="{{ url_for('employees.clearance_pdf', employee_id=employee.id) }}"><i class="bi bi-filetype-pdf"></i> Clearance</a>
+    {% if current_user.has_permission('employees.manage') %}
+      <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#transferEmployee"><i class="bi bi-arrow-left-right"></i> Transfer</button>
+      <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#resignEmployee"><i class="bi bi-person-dash"></i> Resign</button>
+      <a class="btn btn-primary" href="{{ url_for('employees.edit', employee_id=employee.id) }}"><i class="bi bi-pencil"></i> Edit</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-xl-4">
+    <section class="surface">
+      <div class="surface-title">Profile</div>
+      <dl class="detail-list">
+        <dt>Employee ID</dt><dd>{{ employee.employee_id }}</dd>
+        <dt>Email</dt><dd>{{ employee.email }}</dd>
+        <dt>Department</dt><dd>{{ employee.department.name if employee.department else "" }}</dd>
+        <dt>Designation</dt><dd>{{ employee.designation or "" }}</dd>
+        <dt>Unit</dt><dd>{{ employee.unit.name if employee.unit else "" }}</dd>
+        <dt>Location</dt><dd>{{ employee.location.display_name() if employee.location else "" }}</dd>
+        <dt>Status</dt><dd><span class="badge status-badge status-{{ employee.employment_status|lower|replace(' ', '-') }}">{{ employee.employment_status }}</span></dd>
+        <dt>Clearance</dt><dd><span class="badge text-bg-{{ 'success' if employee.clearance_status == 'Completed' else 'warning' }}">{{ employee.clearance_status }}</span></dd>
+      </dl>
+    </section>
+  </div>
+  <div class="col-12 col-xl-8">
+    <section class="surface">
+      <div class="surface-title">Current Assets</div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle data-table">
+          <thead><tr><th>Asset</th><th>Category</th><th>Status</th><th>Assigned</th><th></th></tr></thead>
+          <tbody>
+            {% for assignment in current_assignments %}
+              <tr>
+                <td><strong>{{ assignment.asset.asset_id }}</strong><br><small>{{ assignment.asset.serial_number }}</small></td>
+                <td>{{ assignment.asset.category.name if assignment.asset.category else "" }}</td>
+                <td><span class="badge status-badge status-{{ assignment.asset.current_status|lower|replace(' ', '-') }}">{{ assignment.asset.current_status }}</span></td>
+                <td>{{ assignment.assignment_date }}</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('assets.detail', asset_id=assignment.asset.id) }}"><i class="bi bi-eye"></i></a></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="5" class="text-muted">No current assets.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-12 col-xl-6">
+    <section class="surface">
+      <div class="surface-title">Asset History</div>
+      <div class="timeline">
+        {% for assignment in assignments %}
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div><strong>{{ assignment.asset.asset_id }}</strong> assigned on {{ assignment.assignment_date }}{% if assignment.returned_at %}, returned on {{ assignment.returned_at }}{% endif %}</div>
+          </div>
+        {% else %}
+          <div class="text-muted">No asset history.</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+  <div class="col-12 col-xl-6">
+    <section class="surface">
+      <div class="surface-title">Transfers</div>
+      <div class="timeline">
+        {% for transfer in transfers %}
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>{{ transfer.transfer_date }}: {{ transfer.previous_unit.name if transfer.previous_unit else "" }} to {{ transfer.new_unit.name if transfer.new_unit else "" }}</div>
+          </div>
+        {% endfor %}
+        {% for transfer in asset_transfers %}
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>{{ transfer.transfer_date }}: {{ transfer.asset.asset_id }} transfer</div>
+          </div>
+        {% else %}
+          {% if not transfers %}<div class="text-muted">No transfers.</div>{% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal fade" id="resignEmployee" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" method="post" action="{{ url_for('employees.resign', employee_id=employee.id) }}">
+      <div class="modal-header"><h5 class="modal-title">Mark Resigned</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        {{ render_form_fields(resignation_form, 1) }}
+        <div class="alert alert-warning mb-0">Pending Returns: {{ employee.current_assets|length }}</div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger" type="submit">Confirm</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="transferEmployee" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <form class="modal-content" method="post" action="{{ url_for('employees.transfer', employee_id=employee.id) }}">
+      <div class="modal-header"><h5 class="modal-title">Employee Transfer</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        {{ render_form_fields(transfer_form, 2) }}
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Save</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

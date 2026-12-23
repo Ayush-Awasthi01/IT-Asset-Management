@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">System</div><h1>Settings</h1></div>
+</div>
+<div class="row g-4">
+  <div class="col-12 col-xl-4">
+    <section class="surface">
+      <div class="surface-title">Set Value</div>
+      <form method="post" novalidate>
+        {{ render_form_fields(form, 1) }}
+        <button class="btn btn-primary w-100" type="submit">Save Setting</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-12 col-xl-8">
+    <section class="surface">
+      <div class="surface-title">Configured Settings</div>
+      <div class="table-responsive">
+        <table class="table table-hover data-table"><thead><tr><th>Key</th><th>Value</th><th>Description</th></tr></thead><tbody>
+          {% for row in settings %}
+            <tr><td>{{ row.key }}</td><td>{{ row.value }}</td><td>{{ row.description or "" }}</td></tr>
+          {% else %}
+            <tr><td colspan="3" class="text-muted">No settings.</td></tr>
+          {% endfor %}
+        </tbody></table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

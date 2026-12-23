@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Record Transfer{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Transfer</div>
+    <h1>Record Transfer</h1>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('workflows.transfers') }}"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+<section class="surface">
+  <form method="post" novalidate>
+    {{ render_form_fields(form, 2) }}
+    <div class="d-flex justify-content-end gap-2">
+      <a class="btn btn-light" href="{{ url_for('workflows.transfers') }}">Cancel</a>
+      <button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle"></i> Record Transfer</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

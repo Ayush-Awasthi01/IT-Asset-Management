@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">Immutable Trail</div><h1>Audit Logs</h1></div>
+</div>
+<section class="surface">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle data-table">
+      <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>IP</th></tr></thead>
+      <tbody>
+        {% for row in pagination.items %}
+          <tr>
+            <td>{{ row.created_at }}</td>
+            <td>{{ row.user.full_name if row.user else "System" }}</td>
+            <td>{{ row.action }}</td>
+            <td>{{ row.entity_type }} {{ row.entity_id }}</td>
+            <td>{{ row.ip_address or "" }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-muted">No audit logs.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,3 +1,7 @@
+## AssetOps Flask release
+
+This branch adds [AssetOps](itam-system/README.md) alongside the existing Django project. Run all Flask commands from `itam-system`. Use a separate PostgreSQL database. The original dataset stays in the Django project and is excluded from the AssetOps deployment.
+
 # IT Asset Management System — Django + PostgreSQL
 
 A professional internal IT Asset Management foundation built around the uploaded 500-row asset dataset. It replaces flat CSV storage with normalized PostgreSQL entities and provides a responsive administrative UI.

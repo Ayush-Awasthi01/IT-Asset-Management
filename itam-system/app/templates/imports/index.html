@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Imports{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">Bulk Data</div><h1>Excel Import</h1></div>
+  <div class="action-row">
+    {% for kind in ['employees', 'assets', 'locations', 'departments'] %}
+      <a class="btn btn-outline-secondary" href="{{ url_for('imports.template', kind=kind) }}"><i class="bi bi-download"></i> {{ kind|title }}</a>
+    {% endfor %}
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-12 col-xl-5">
+    <section class="surface">
+      <div class="surface-title">Upload Workbook</div>
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {{ render_form_fields(form, 1) }}
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-file-earmark-arrow-up"></i> Import</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-12 col-xl-7">
+    <section class="surface">
+      <div class="surface-title">Result</div>
+      {% if result %}
+        <div class="metric-grid compact">
+          <div class="metric-card"><div class="metric-value">{{ result.successful }}</div><div class="metric-label">Successful</div></div>
+          <div class="metric-card"><div class="metric-value">{{ result.failed }}</div><div class="metric-label">Failed</div></div>
+          <div class="metric-card"><div class="metric-value">{{ result.duplicates }}</div><div class="metric-label">Duplicates</div></div>
+        </div>
+        {% if result.errors %}
+          <ul class="clean-list mt-3">{% for error in result.errors %}<li class="text-danger">{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      {% else %}
+        <p class="text-muted mb-0">No import has been run in this session.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

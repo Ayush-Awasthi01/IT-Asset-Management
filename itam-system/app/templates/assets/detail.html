@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ asset.asset_id }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Asset</div>
+    <h1>{{ asset.brand or "" }} {{ asset.model or asset.asset_id }}</h1>
+  </div>
+  <div class="action-row">
+    {% if current_user.has_permission('assets.manage') %}
+      <a class="btn btn-outline-success" href="{{ url_for('workflows.create_assignment', asset_id=asset.id) }}"><i class="bi bi-person-check"></i> Assign</a>
+      <a class="btn btn-outline-info" href="{{ url_for('workflows.create_return', asset_id=asset.id) }}"><i class="bi bi-arrow-return-left"></i> Return</a>
+      <a class="btn btn-outline-warning" href="{{ url_for('workflows.create_transfer', asset_id=asset.id) }}"><i class="bi bi-arrow-left-right"></i> Transfer</a>
+      <a class="btn btn-outline-danger" href="{{ url_for('workflows.create_maintenance', asset_id=asset.id) }}"><i class="bi bi-tools"></i> Maintenance</a>
+      <a class="btn btn-primary" href="{{ url_for('assets.edit', asset_id=asset.id) }}"><i class="bi bi-pencil"></i> Edit</a>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{{ url_for('assets.qr_download', asset_id=asset.id) }}"><i class="bi bi-qr-code"></i> QR</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('assets.qr_print', asset_id=asset.id) }}"><i class="bi bi-printer"></i> Print</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-xl-4">
+    <section class="surface">
+      <div class="surface-title">Identity</div>
+      <dl class="detail-list">
+        <dt>Asset ID</dt><dd>{{ asset.asset_id }}</dd>
+        <dt>Asset Tag</dt><dd>{{ asset.asset_tag }}</dd>
+        <dt>Serial</dt><dd>{{ asset.serial_number }}</dd>
+        <dt>Category</dt><dd>{{ asset.category.name if asset.category else "" }}</dd>
+        <dt>Status</dt><dd><span class="badge status-badge status-{{ asset.current_status|lower|replace(' ', '-') }}">{{ asset.current_status }}</span></dd>
+        <dt>Employee</dt><dd>{{ asset.current_employee.full_name if asset.current_employee else "Unassigned" }}</dd>
+        <dt>Unit</dt><dd>{{ asset.current_unit.name if asset.current_unit else "" }}</dd>
+        <dt>Location</dt><dd>{{ asset.current_location.display_name() if asset.current_location else "" }}</dd>
+      </dl>
+      <img class="qr-preview" src="{{ url_for('assets.qr', asset_id=asset.id) }}" alt="Asset QR">
+    </section>
+  </div>
+  <div class="col-12 col-xl-8">
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <section class="surface h-100">
+          <div class="surface-title">Hardware</div>
+          <dl class="detail-list">
+            <dt>Processor</dt><dd>{{ asset.processor or "" }}</dd>
+            <dt>RAM</dt><dd>{{ asset.ram or "" }}</dd>
+            <dt>Storage</dt><dd>{{ asset.storage or "" }}</dd>
+            <dt>OS</dt><dd>{{ asset.operating_system or "" }}</dd>
+            <dt>Hostname</dt><dd>{{ asset.hostname or "" }}</dd>
+            <dt>MAC</dt><dd>{{ asset.mac_address or "" }}</dd>
+          </dl>
+        </section>
+      </div>
+      <div class="col-12 col-lg-6">
+        <section class="surface h-100">
+          <div class="surface-title">Warranty</div>
+          <dl class="detail-list">
+            <dt>Purchase Date</dt><dd>{{ asset.purchase_date or "" }}</dd>
+            <dt>Purchase Price</dt><dd>{{ asset.purchase_price or "" }}</dd>
+            <dt>Vendor</dt><dd>{{ asset.vendor or "" }}</dd>
+            <dt>Invoice</dt><dd>{{ asset.invoice_number or "" }}</dd>
+            <dt>Warranty Start</dt><dd>{{ asset.warranty_start_date or "" }}</dd>
+            <dt>Warranty End</dt><dd>{{ asset.warranty_end_date or "" }}</dd>
+          </dl>
+        </section>
+      </div>
+      <div class="col-12">
+        <section class="surface">
+          <div class="surface-title">Accessories</div>
+          <div class="chip-row">
+            {% for accessory in asset.accessories %}
+              <span class="chip"><i class="bi bi-usb-symbol"></i>{{ accessory.category }} {{ accessory.accessory_id }}</span>
+            {% endfor %}
+            {% if asset.active_assignment and asset.active_assignment.accessories_summary %}
+              <span class="chip"><i class="bi bi-paperclip"></i>{{ asset.active_assignment.accessories_summary }}</span>
+            {% endif %}
+            {% if not asset.accessories and not (asset.active_assignment and asset.active_assignment.accessories_summary) %}
+              <span class="text-muted">No linked accessories.</span>
+            {% endif %}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="surface mt-4">
+  <div class="surface-title">Complete History</div>
+  <div class="timeline timeline-lg">
+    {% for item in asset.history_entries %}
+      <div class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>{{ item.title }}</strong>
+            <span class="text-muted">{{ item.event_date }}</span>
+          </div>
+          <div class="text-muted">{{ item.event_type }}{% if item.employee %} | {{ item.employee.full_name }}{% endif %}{% if item.unit %} | {{ item.unit.name }}{% endif %}{% if item.location %} | {{ item.location.display_name() }}{% endif %}</div>
+          {% if item.details %}<p class="mb-0 mt-2">{{ item.details }}</p>{% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="text-muted">No history recorded.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

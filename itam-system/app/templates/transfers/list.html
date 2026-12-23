@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Transfers{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Lifecycle</div>
+    <h1>Transfers</h1>
+  </div>
+  {% if current_user.has_permission('assets.manage') %}
+    <a class="btn btn-primary" href="{{ url_for('workflows.create_transfer') }}"><i class="bi bi-arrow-left-right"></i> Record Transfer</a>
+  {% endif %}
+</div>
+<section class="surface">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle data-table">
+      <thead><tr><th>Asset</th><th>From</th><th>To</th><th>Date</th><th>Reason</th><th>Approved By</th></tr></thead>
+      <tbody>
+        {% for row in transfers %}
+          <tr>
+            <td><a href="{{ url_for('assets.detail', asset_id=row.asset.id) }}">{{ row.asset.asset_id }}</a></td>
+            <td>{{ row.previous_employee.full_name if row.previous_employee else row.previous_unit.name if row.previous_unit else "" }}</td>
+            <td>{{ row.new_employee.full_name if row.new_employee else row.new_unit.name if row.new_unit else "" }}</td>
+            <td>{{ row.transfer_date }}</td>
+            <td>{{ row.reason }}</td>
+            <td>{{ row.approved_by.full_name if row.approved_by else "" }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-muted">No transfers.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

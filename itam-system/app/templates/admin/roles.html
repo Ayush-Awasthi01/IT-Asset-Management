@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Roles{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">Permissions</div><h1>Roles</h1></div>
+</div>
+<div class="row g-4">
+  <div class="col-12 col-xl-5">
+    <section class="surface">
+      <div class="surface-title">New Role</div>
+      <form method="post" novalidate>
+        {{ render_form_fields(form, 1) }}
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-shield-plus"></i> Create Role</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-12 col-xl-7">
+    <section class="surface">
+      <div class="surface-title">Configured Roles</div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle data-table">
+          <thead><tr><th>Role</th><th>Permissions</th><th></th></tr></thead>
+          <tbody>
+            {% for role in roles %}
+              <tr>
+                <td><strong>{{ role.name }}</strong><br><small>{{ role.description or "" }}</small></td>
+                <td>{{ role.permissions|length }}</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_role', role_id=role.id) }}"><i class="bi bi-pencil"></i></a></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="3" class="text-muted">No roles.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

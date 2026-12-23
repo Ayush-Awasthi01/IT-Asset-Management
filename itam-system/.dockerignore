@@ -1,0 +1,33 @@
+# Python / virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+
+# Local runtime data (never bake into the image)
+instance/
+uploads/*
+!uploads/.gitkeep
+*.sqlite
+*.db
+
+# Secrets and VCS
+.env
+.git/
+.gitignore
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+
+# Docs and container files not needed at runtime
+Dockerfile
+docker-compose.yml
+.dockerignore

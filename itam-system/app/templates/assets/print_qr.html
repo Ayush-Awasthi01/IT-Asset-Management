@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Print QR{% endblock %}
+{% block content %}
+<section class="qr-sheet">
+  <h1>{{ asset.asset_id }}</h1>
+  <img src="{{ url_for('assets.qr', asset_id=asset.id) }}" alt="Asset QR">
+  <p>{{ asset.asset_tag }} | {{ asset.serial_number }}</p>
+  <button class="btn btn-primary no-print" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+</section>
+{% endblock %}

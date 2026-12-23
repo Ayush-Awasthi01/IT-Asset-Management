@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Global Search</div>
+    <h1>{{ term or "Search" }}</h1>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-12 col-xl-6">
+    <section class="surface">
+      <div class="surface-title">Assets</div>
+      <div class="list-group list-group-flush">
+        {% for asset in assets %}
+          <a class="list-group-item list-group-item-action" href="{{ url_for('assets.detail', asset_id=asset.id) }}">
+            <div class="d-flex justify-content-between">
+              <strong>{{ asset.asset_id }}</strong>
+              <span class="badge status-badge status-{{ asset.current_status|lower|replace(' ', '-') }}">{{ asset.current_status }}</span>
+            </div>
+            <small>{{ asset.asset_tag }} | {{ asset.serial_number }} | {{ asset.hostname or "" }}</small>
+          </a>
+        {% else %}
+          <div class="text-muted p-3">No matching assets.</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+  <div class="col-12 col-xl-6">
+    <section class="surface">
+      <div class="surface-title">Employees</div>
+      <div class="list-group list-group-flush">
+        {% for employee in employees %}
+          <a class="list-group-item list-group-item-action" href="{{ url_for('employees.detail', employee_id=employee.id) }}">
+            <div class="d-flex justify-content-between">
+              <strong>{{ employee.full_name }}</strong>
+              <span class="badge status-badge status-{{ employee.employment_status|lower|replace(' ', '-') }}">{{ employee.employment_status }}</span>
+            </div>
+            <small>{{ employee.employee_id }} | {{ employee.email }} | {{ employee.unit.name if employee.unit else "" }}</small>
+          </a>
+        {% else %}
+          <div class="text-muted p-3">No matching employees.</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

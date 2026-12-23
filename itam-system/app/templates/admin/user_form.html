@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Edit User{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">Access</div><h1>Edit User</h1></div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.users') }}"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+<section class="surface">
+  <form method="post" novalidate>
+    {{ render_form_fields(form, 2) }}
+    <div class="d-flex justify-content-end"><button class="btn btn-primary" type="submit">Save</button></div>
+  </form>
+</section>
+{% endblock %}

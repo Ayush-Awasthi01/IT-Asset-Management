@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">Analysis</div><h1>Reports</h1></div>
+  <div class="action-row">
+    <a class="btn btn-outline-success" href="{{ url_for('reports.export', format='xlsx', **request.args.to_dict()) }}"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+    <a class="btn btn-outline-danger" href="{{ url_for('reports.export', format='pdf', **request.args.to_dict()) }}"><i class="bi bi-filetype-pdf"></i> PDF</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('reports.export', format='csv', **request.args.to_dict()) }}"><i class="bi bi-filetype-csv"></i> CSV</a>
+  </div>
+</div>
+<section class="surface">
+  <form class="row g-3 align-items-end" method="get">
+    <div class="col-12 col-lg-3">{{ form.report_type.label(class="form-label") }}{{ form.report_type(class="form-select") }}</div>
+    <div class="col-12 col-lg-2">{{ form.unit_id.label(class="form-label") }}{{ form.unit_id(class="form-select") }}</div>
+    <div class="col-12 col-lg-2">{{ form.location_id.label(class="form-label") }}{{ form.location_id(class="form-select") }}</div>
+    <div class="col-12 col-lg-2">{{ form.department_id.label(class="form-label") }}{{ form.department_id(class="form-select") }}</div>
+    <div class="col-12 col-lg-2">{{ form.category_id.label(class="form-label") }}{{ form.category_id(class="form-select") }}</div>
+    <div class="col-12 col-lg-1"><button class="btn btn-primary w-100" type="submit"><i class="bi bi-funnel"></i></button></div>
+    {% for f in [form.status, form.start_date, form.end_date] %}<div class="col-md-3">{{ f.label(class="form-label") }}{{ f(class="form-control") }}</div>{% endfor %}
+    <small>Filters use current inventory and employee records. Dates refer to the event, purchase, joining or exit date.</small>
+  </form>
+</section>
+<section class="surface mt-4">
+  <div class="surface-title">Preview</div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle data-table">
+      <thead><tr>{% for cell in headers %}<th>{{ cell }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in preview %}<tr>{% for cell in row %}<td>{{ cell if cell is not none else "" }}</td>{% endfor %}</tr>
+      {% else %}<tr><td colspan="{{ headers|length }}">No matching records.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

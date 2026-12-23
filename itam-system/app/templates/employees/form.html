@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Employees</div>
+    <h1>{{ title }}</h1>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('employees.index') }}"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+<section class="surface">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ render_form_fields(form, 3) }}
+    <div class="d-flex gap-2 justify-content-end">
+      <a class="btn btn-light" href="{{ url_for('employees.index') }}">Cancel</a>
+      <button class="btn btn-primary" type="submit"><i class="bi bi-check2"></i> Save</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

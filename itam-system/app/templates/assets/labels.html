@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header no-print"><h1>Inventory labels</h1><button class="btn btn-primary" onclick="window.print()">Print labels</button></div>
+<div class="row g-3">
+{% for asset in assets %}
+<div class="col-4" style="break-inside:avoid">
+<div class="border rounded p-2 text-center bg-white">
+<img width="132" src="{{ url_for('assets.qr', asset_id=asset.id) }}" alt="QR code for {{ asset.asset_id }}">
+<div><strong>{{ asset.asset_id }}</strong> · {{ asset.asset_tag }}</div><small>{{ asset.serial_number }}</small>
+</div></div>
+{% else %}<p>No matching assets.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Employees{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">People</div>
+    <h1>Employees</h1>
+  </div>
+  {% if current_user.has_permission('employees.manage') %}
+    <a class="btn btn-primary" href="{{ url_for('employees.create') }}"><i class="bi bi-person-plus"></i> New Employee</a>
+  {% endif %}
+</div>
+<section class="surface">
+  <form class="toolbar" method="get">
+    <div class="search-control"><i class="bi bi-search"></i><input name="q" value="{{ search }}" placeholder="Search employee ID, name, email"></div>
+    <select class="form-select w-auto" name="status">
+      <option value="">All statuses</option>
+      {% for option in ["Active", "On Leave", "Transferred", "Resigned", "Terminated", "Retired", "Inactive"] %}
+        <option value="{{ option }}" {% if status == option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-outline-primary" type="submit"><i class="bi bi-funnel"></i> Filter</button>
+  </form>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle data-table">
+      <thead><tr><th>Employee</th><th>Department</th><th>Unit</th><th>Location</th><th>Status</th><th>Clearance</th><th></th></tr></thead>
+      <tbody>
+        {% for employee in pagination.items %}
+          <tr>
+            <td><strong>{{ employee.full_name }}</strong><br><small>{{ employee.employee_id }} | {{ employee.email }}</small></td>
+            <td>{{ employee.department.name if employee.department else "" }}</td>
+            <td>{{ employee.unit.name if employee.unit else "" }}</td>
+            <td>{{ employee.location.display_name() if employee.location else "" }}</td>
+            <td><span class="badge status-badge status-{{ employee.employment_status|lower|replace(' ', '-') }}">{{ employee.employment_status }}</span></td>
+            <td><span class="badge text-bg-{{ 'success' if employee.clearance_status == 'Completed' else 'warning' }}">{{ employee.clearance_status }}</span></td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('employees.detail', employee_id=employee.id) }}"><i class="bi bi-eye"></i></a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-muted">No employees found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_form_fields %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><div class="eyebrow">Access</div><h1>Users</h1></div>
+</div>
+<div class="row g-4">
+  <div class="col-12 col-xl-5">
+    <section class="surface">
+      <div class="surface-title">New User</div>
+      <form method="post" novalidate>
+        {{ render_form_fields(form, 1) }}
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-person-plus"></i> Create User</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-12 col-xl-7">
+    <section class="surface">
+      <div class="surface-title">User Directory</div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle data-table">
+          <thead><tr><th>User</th><th>Role</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            {% for user in users %}
+              <tr>
+                <td><strong>{{ user.full_name }}</strong><br><small>{{ user.username }} | {{ user.email }}</small></td>
+                <td>{{ user.role.name }}</td>
+                <td><span class="badge text-bg-{{ 'success' if user.active else 'secondary' }}">{{ 'Active' if user.active else 'Inactive' }}</span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_user', user_id=user.id) }}"><i class="bi bi-pencil"></i></a></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="4" class="text-muted">No users.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
