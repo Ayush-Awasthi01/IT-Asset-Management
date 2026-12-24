@@ -78,7 +78,7 @@ def assign_transfer_choices(form):
     form.new_employee_id.choices = _choices(active_employees(), lambda employee: f"{employee.full_name} ({employee.employee_id})", blank_label="No employee change")
     form.new_unit_id.choices = _choices(active_units(), blank_label="No unit change")
     form.new_location_id.choices = _choices(active_locations(), lambda location: location.display_name(), blank_label="No location change")
-    form.approved_by_id.choices = _choices(active_users(), lambda user: user.full_name, blank_label="Not approved")
+
 
 
 def assign_employee_transfer_choices(form):

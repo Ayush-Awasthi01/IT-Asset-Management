@@ -28,6 +28,8 @@ def log_action(action, entity_type, entity_id, old_value=None, new_value=None, u
         ip_address=ip_address,
     )
     db.session.add(entry)
+    from app.operations.assurance import seal
+    seal(entry)
     return entry
 
 

@@ -145,6 +145,9 @@ def roles():
 @permission_required("roles.manage")
 def edit_role(role_id):
     role = Role.query.get_or_404(role_id)
+    if role.name=="Employee":
+        from flask import abort
+        abort(403,"The self-service role is fixed.")
     form = RoleForm(obj=role)
     form.permissions.choices = [(permission.id, permission.label) for permission in Permission.query.order_by(Permission.label).all()]
     if request.method == "GET":
@@ -252,6 +255,9 @@ def audit_logs():
 def settings():
     form = SettingForm()
     if form.validate_on_submit():
+        if form.key.data.strip()=="require_approval" and (current_user.role.name!="Super Admin" or form.value.data not in {"true","false"}):
+            from flask import abort
+            abort(403)
         setting = SystemSetting.query.filter_by(key=form.key.data.strip()).first()
         old = snapshot(setting, ["key", "value"]) if setting else None
         if not setting:
@@ -259,7 +265,7 @@ def settings():
             db.session.add(setting)
         setting.value = form.value.data
         setting.description = form.description.data
-        log_action("System setting changed", "SystemSetting", setting.key, old_value=old, new_value={"key": setting.key, "value": setting.value}, user=current_user)
+        log_action("System setting changed", "SystemSetting", setting.key, new_value={"key":setting.key}, user=current_user)
         db.session.commit()
         flash("Setting saved.", "success")
         return redirect(url_for("admin.settings"))

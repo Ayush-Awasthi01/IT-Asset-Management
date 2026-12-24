@@ -1,3 +1,44 @@
+# Operations security update · d540_ops
+
+This update supersedes the older baseline below where controls changed. The new trust boundaries are local TOTP enrollment, optional OIDC providers, loopback model inference, browser camera access and the separate backup key. All code references below are relative to app/operations unless prefixed otherwise.
+
+| # | Status | Evidence and remaining work |
+|---|---|---|
+|01|Fixed (retested)|High. app/security.py 45–99 gates authenticated sessions and the restricted employee portal. Anonymous redirects and employee denials tested.|
+|02|Passed (verified)|desk.py 13–93 filters personal equipment and tickets. Tests cover cross-account tickets and disallowed device references. Review global operational access before introducing multiple companies.|
+|03|Unverified|No external provider secrets were added. The local, ignored files require separate credential review.|
+|04|Passed (verified)|desk.py 96–156 calculates purchase totals server-side from authorized internal quotations. Negative prices rejected. No checkout.|
+|05|Passed (verified)|__init__.py 20–36 and models.py purchase constraints reject nonpositive quantities. No refunds.|
+|06|Not Applicable|No payment processing or payment webhook.|
+|07|Not Applicable|No coupons or rewards.|
+|08|Pending|High. desk.py 96 onward blocks self-approval and repeat decisions. Direct workflows are still enabled unless require_approval is true. Configure after adding another operator.|
+|09|Fixed (retested)|High. identity.py 59–163 encrypts factors, rejects repeated codes and bounds challenges. Enrollment is optional. Test organizational recovery before mandating MFA.|
+|10|Passed (verified)|intelligence.py 72–126 constrains assistant output to predefined read-only queries with no tool execution. Local inference and fallback tested. Full adversarial testing remains unverified.|
+|11|Pending|app/static/js/ops.js uses textContent and avoids dynamic HTML. Browser CSP verified. Physical browser and accessibility checks pending.|
+|12|Passed (verified)|inventory.py 154–185 reuses image checks and authorizes downloads by asset. Photo upload and retrieval tested. No antivirus engine.|
+|13|Pending|High. Keys stored outside Git under instance. Backup recovery verified. Off-host escrow and external CI/log review outstanding.|
+|14|Passed (verified)|Bound ORM expressions used for workflow records. PostgreSQL schema comparison and transactional smoke tests passed.|
+|15|Unverified|identity.py 174–191 delegates OIDC ID token handling to Authlib. No standalone bearer-token API. Live provider verification required.|
+|16|Pending|intelligence.py 72 limits local inference concurrency and time. Report queries and inventory lists still require scale tests and optimization.|
+|17|Pending|High. Runtime uses restricted SQL grants. PostgreSQL RLS is absent. Operational managers are organization-wide. Do not assume tenant isolation.|
+|18|Passed (verified)|identity.py 83–103 generates random session identifiers. Revocation tested.|
+|19|Passed (verified)|PostgreSQL sign-in, ticket and license creation verified with CSRF enabled.|
+|20|Passed (verified)|Same-origin frontend and existing CORS regression checks passed.|
+|21|Passed (verified)|intelligence.py 72–94 uses a fixed loopback destination, no redirects or proxy inheritance. QR data is parsed locally.|
+|22|Fixed (retested)|High. identity.py 83–163 and app/security.py 45–64 check device state. Revocation and all-device logout tested. Expired session rows need retention management.|
+|23|Unverified|identity.py 24–44 and 166–191 configure Google and Entra with explicit account links. No provider credentials or registered callbacks available.|
+|24|Unverified|No new frontend packages. No formal review of third-party JavaScript.|
+|25|Pending|__init__.py 13–40 bounds string and numeric inputs. No resource exhaustion tests against the public preview.|
+|26|Not Applicable|Notifications poll over HTTPS. No application WebSocket.|
+|27|Passed (verified)|New pages use static Jinja template names. Rendering smoke tests passed.|
+|28|Pending|pip check passed. Updated dependency audit still reports one Pillow advisory without a listed fix.|
+|29|Passed (verified)|Explicit form mapping, operator checks and existing API field allowlist tests passed.|
+|30|Pending|High. Temporary tunnel and computer-hosted services offer no uptime commitment. Dedicated hosting, managed secrets, backups, monitoring and security review remain production gates.|
+
+Validation used python -m pytest -q -o addopts='' --tb=short --disable-warnings (67 passed, two warnings), node --check app/static/js/ops.js, pip check and pip-audit on the installed environment. A local PostgreSQL disposable run exercised migration, CSRF writes, module views and rollback. A restore drill matched all 24 original table counts. The preview verified one new signed audit entry with five legacy unsealed entries. See OPERATIONS.md for limitations. Modified files are listed by git diff --name-only a7cee6f..HEAD.
+
+---
+
 # AssetOps security review
 
 ## Scope and architecture

@@ -17,3 +17,7 @@ pytest==9.2.0
 pytest-cov==5.0.0
 Werkzeug==3.1.9
 dnspython==2.9.2
+Authlib==1.10.0
+cryptography==51.0.1
+PyOTP==2.12.5
+requests==2.34.2

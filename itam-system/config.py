@@ -30,8 +30,9 @@ class Config:
     MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD")
     MAIL_USE_TLS = os.environ.get("MAIL_USE_TLS", "true").lower() in {"1", "true", "yes"}
     DEFAULT_ADMIN_PASSWORD = os.getenv("DEFAULT_ADMIN_PASSWORD")
+    PASSWORD_MIN = max(12,min(128,int(os.getenv("PASSWORD_MIN","12"))))
     SESSION_COOKIE_HTTPONLY = True
-    PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
+    PERMANENT_SESSION_LIFETIME = timedelta(minutes=max(5,min(480,int(os.getenv("SESSION_MINUTES","30")))))
     REMEMBER_COOKIE_DURATION = timedelta(hours=8)
     MAX_FORM_MEMORY_SIZE = 256 * 1024
     MAX_FORM_PARTS = 100

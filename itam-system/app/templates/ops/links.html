@@ -1,0 +1,15 @@
+{% macro nav(path,icon,label) %}<a class="nav-link {{ 'active' if request.path==path }}" href="{{path}}"><i class="bi bi-{{icon}}"></i><span>{{label}}</span></a>{% endmacro %}
+{% if current_user.has_permission("dashboard.view") %}{{nav("/dashboard/","speedometer2","Dashboard")}}{% endif %}
+{{nav("/ops/portal","person-badge","My equipment")}}
+{{nav("/ops/tickets","headset","Helpdesk")}}
+{% if current_user.has_permission("assets.view") %}{{nav("/ops/assistant","stars","Inventory assistant")}}{{nav("/ops/floor","grid-3x3-gap","Floors & seating")}}{% endif %}
+{% if current_user.has_permission("reports.view") %}{{nav("/ops/insights","graph-up-arrow","Costs & replacements")}}{% endif %}
+{% if current_user.has_permission("assets.manage") %}
+<div class="nav-group">Operations</div>
+{{nav("/ops/licenses","key","Software licenses")}}
+{{nav("/ops/subnets","hdd-network","Subnets & VLANs")}}
+{{nav("/ops/orders","cart-check","Purchases & approvals")}}
+{{nav("/ops/audits","qr-code-scan","Physical audits")}}
+{% endif %}
+{{nav("/ops/security","shield-check","Security center")}}
+{% if current_user.role.name!="Employee" %}<div class="nav-group">Directory & inventory</div>{% endif %}

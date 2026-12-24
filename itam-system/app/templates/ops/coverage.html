@@ -1,0 +1,5 @@
+{% import 'ops/ui.html' as ui with context %}
+<section class="surface mt-4"><h2>Insurance & equipment photo</h2>
+{% if coverage and coverage.photo %}<img class="rounded mb-3 img-fluid" width="300" alt="Equipment {{asset.asset_id}}" src="/ops/photo/{{asset.id}}">{% endif %}
+{% if coverage and coverage.policy %}<p>Policy {{coverage.policy}} · Expires {{coverage.expiry}}</p>{% endif %}
+{% if current_user.has_permission("assets.manage") %}<form method="post" action="/ops/coverage/{{asset.id}}" class="ops-form" enctype="multipart/form-data">{{ui.csrf()}}{{ui.input("policy","Policy reference","text",false)}}{{ui.input("expiry","Expiry","date",false)}}<label>Photo<input class="form-control" type="file" name="photo" accept="image/png,image/jpeg"></label>{{ui.button("update","Save")}}</form>{% endif %}</section>

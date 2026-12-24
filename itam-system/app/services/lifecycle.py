@@ -360,7 +360,7 @@ def transfer_employee(
                 transfer_date=transfer_date,
                 reason="Employee transfer",
                 requested_by=actor,
-                approved_by=actor,
+                approved_by=None,
                 remarks=remarks,
                 actor=actor,
             )

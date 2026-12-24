@@ -139,6 +139,7 @@ def seed_defaults(admin_password, with_demo=True, baseline_only=False):
         db.session.flush()
 
     if baseline_only:
+        get_or_create(Role,name="Employee",defaults={"description":"Personal equipment and support only"})
         for name in CATEGORY_NAMES:
             get_or_create(AssetCategory, name=name)
         return

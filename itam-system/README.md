@@ -1,5 +1,7 @@
 # Enterprise IT Asset Management System (ITAM)
 
+Read [Operations setup and release notes](OPERATIONS.md) before using the expanded modules, MFA, employee links, alerts or encrypted backup tools. Older setup notes below describe the baseline.
+
 See the [security review](SECURITY-REVIEW.md) for the assessment, verified controls and remaining production work.
 
 Open **IP assignments** to search recorded IPv4 and IPv6 addresses by device, employee or location. Asset managers can assign or clear an address. Repeated addresses within the same unit are review flags. The app does not discover devices or configure DHCP. The address follows its asset when custody changes.

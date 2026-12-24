@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block auth_content %}<form class="auth-card" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h1>Verify sign-in</h1>
+<label class="form-label">Authenticator code</label><input class="form-control" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" required autofocus>
+<button class="btn btn-primary mt-3 w-100">Verify</button></form>{% endblock %}

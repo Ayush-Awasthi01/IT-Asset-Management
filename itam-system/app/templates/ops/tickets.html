@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "ops/ui.html" as ui with context %}{% block title %}Helpdesk{% endblock %}{% block content %}
+{{ui.title("Service management","Helpdesk")}}
+<section class="surface mb-4"><h2>New support request</h2><form class="ops-form" method="post">{{ui.csrf()}}{{ui.input("title","Subject")}}{{ui.select("asset","Device",assets,"asset_id",true)}}<label>Priority<select name="priority" class="form-select">{% for k,h in hours.items() %}<option value="{{k}}" {% if k=="Normal" %}selected{% endif %}>{{k}} · {{h}} hours</option>{% endfor %}</select></label><label>Details<textarea class="form-control" name="details" required maxlength="3000"></textarea></label>{{ui.button("open","Submit ticket")}}</form></section>
+<section class="surface"><h2>Tickets · {{rows|length}}</h2><p>Resolution deadlines use elapsed hours in UTC.</p>
+{% for t in rows %}<details class="ops-item"><summary>#{{t.id}} · {{t.title}} <span class="badge text-bg-{{'success' if t.resolved else 'danger' if now>t.due else 'primary'}}">{{'Resolved' if t.resolved else 'Overdue' if now>t.due else t.priority}}</span> · {{t.technician.full_name if t.technician else 'Unassigned'}} · Due {{t.due.strftime('%d %b %H:%M')}}</summary>
+<p>{{t.owner.full_name}} · {{t.asset.asset_id if t.asset else 'General support'}}</p><p>{{t.details}}</p>
+{% if t.resolved %}<strong>{{t.resolution}}</strong> · {{t.resolved}} · {{'Late' if t.resolved>t.due else 'Within SLA'}}
+{% elif staff %}<form class="ops-form" method="post">{{ui.csrf()}}<input type="hidden" name="ticket" value="{{t.id}}">{{ui.select("technician","Technician",staff,"full_name")}}{{ui.button("assign","Assign")}}</form>
+{% if current_user.id==t.technician_id or current_user.role.name=="Super Admin" %}<form class="ops-form" method="post">{{ui.csrf()}}<input type="hidden" name="ticket" value="{{t.id}}">{{ui.input("resolution","Resolution","text",true,"",2000)}}{{ui.button("resolve","Resolve","success")}}</form>{% endif %}{% endif %}</details>
+{% else %}{{ui.empty("No tickets yet.")}}{% endfor %}</section>{% endblock %}

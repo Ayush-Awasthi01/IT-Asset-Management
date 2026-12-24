@@ -114,7 +114,11 @@ def export(format):
         abort(404)
     _, kind, headers, rows = dataset()
     if format == "pdf":
-        stream = simple_pdf(kind.replace("_", " ").title(), headers, rows)
+        from app.models import SystemSetting
+        from xml.sax.saxutils import escape
+        brand = SystemSetting.query.filter_by(key="company_brand").first()
+        prefix = escape(brand.value[:36])+" / " if brand else ""
+        stream = simple_pdf(prefix+kind.replace("_", " ").title(), headers, rows)
     else:
         records = [headers] + [[safe(v) for v in row] for row in rows]
         if format == "csv":

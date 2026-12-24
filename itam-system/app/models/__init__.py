@@ -123,6 +123,8 @@ class User(db.Model, UserMixin, TimestampMixin):
         return check_password_hash(self.password_hash, password)
 
     def has_permission(self, permission_name):
+        if self.role and self.role.name == "Employee":
+            return False
         if self.role and self.role.name == "Unit Manager" and permission_name not in {"assets.view","employees.view","reports.view","dashboard.view"}:
             return False
         return self.role.has_permission(permission_name) if self.role else False

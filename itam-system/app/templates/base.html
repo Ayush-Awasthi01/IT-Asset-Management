@@ -8,6 +8,7 @@
     <link href="/static/vendor/bootstrap.min.css" rel="stylesheet">
     <link href="/static/vendor/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/ops.css">
     {% block head %}{% endblock %}
   </head>
   <body>
@@ -18,16 +19,17 @@
         </button>
         <a class="brand" href="{{ url_for('dashboard.index') }}">
           <span class="brand-mark">IT</span>
-          <span>AssetOps</span>
+          <span>{{company_brand}}</span>
         </a>
-        <form class="global-search" action="{{ url_for('dashboard.search') }}" method="get">
+        {% if current_user.has_permission('dashboard.view') %}<form class="global-search" action="{{ url_for('dashboard.search') }}" method="get">
           <i class="bi bi-search"></i>
           <input name="q" value="{{ request.args.get('q', '') }}" placeholder="Search assets, IP addresses, employees, hostnames" aria-label="Global search">
-        </form>
+        </form>{% else %}<div class="ms-auto"></div>{% endif %}
+        <button type="button" class="btn icon-btn" id="theme-toggle" aria-label="Switch light or dark theme"><i class="bi bi-circle-half"></i></button>
         <a class="btn icon-btn position-relative" href="{{ url_for('admin.notifications') }}" title="Notifications">
           <i class="bi bi-bell"></i>
           {% set unread = current_user.notifications|selectattr('read_at', 'none')|list|length %}
-          {% if unread %}<span class="badge rounded-pill text-bg-danger notification-badge">{{ unread }}</span>{% endif %}
+          <span id="unread" class="badge rounded-pill text-bg-danger notification-badge" {% if not unread %}hidden{% endif %}>{{ unread }}</span>
         </a>
         <div class="dropdown">
           <button class="btn profile-btn dropdown-toggle" data-bs-toggle="dropdown">
@@ -79,6 +81,7 @@
     <script src="/static/vendor/bootstrap.bundle.min.js"></script>
     <script src="/static/vendor/chart.umd.js"></script>
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% if current_user.is_authenticated %}<script src="/static/js/ops.js"></script>{% endif %}
     {% block scripts %}{% endblock %}
   </body>
 </html>

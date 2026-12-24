@@ -222,7 +222,7 @@ class TransferForm(FlaskForm):
     new_location_id = SelectField("New location", coerce=nullable_int, validators=[Optional()])
     transfer_date = DateField("Transfer date", default=date.today, validators=[DataRequired()])
     reason = StringField("Reason", validators=[DataRequired(), Length(max=255)])
-    approved_by_id = SelectField("Approved by", coerce=nullable_int, validators=[Optional()])
+
     remarks = TextAreaField("Remarks", validators=[Optional()])
     submit = SubmitField("Record transfer")
 

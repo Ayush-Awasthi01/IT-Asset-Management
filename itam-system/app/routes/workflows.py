@@ -155,7 +155,7 @@ def create_transfer():
                 transfer_date=form.transfer_date.data,
                 reason=form.reason.data,
                 requested_by=current_user,
-                approved_by=db.session.get(User, form.approved_by_id.data) if form.approved_by_id.data else None,
+                approved_by=None,
                 remarks=form.remarks.data,
                 actor=current_user,
             )

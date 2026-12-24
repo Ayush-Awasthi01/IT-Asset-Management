@@ -1,5 +1,5 @@
 <nav class="nav flex-column w-100">
-  <a class="nav-link" href="{{ url_for('dashboard.index') }}"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+  {% include "ops/links.html" %}
   {% if current_user.has_permission('employees.view') or current_user.has_permission('employees.manage') %}
     <a class="nav-link" href="{{ url_for('employees.index') }}"><i class="bi bi-people"></i><span>Employees</span></a>
   {% endif %}

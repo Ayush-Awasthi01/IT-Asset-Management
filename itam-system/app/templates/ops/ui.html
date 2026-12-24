@@ -1,0 +1,6 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro input(name,label,type="text",needed=true,value="",max=150) %}<label class="form-label">{{ label }}<input class="form-control" name="{{name}}" type="{{type}}" value="{{value}}" {% if needed %}required{% endif %} maxlength="{{max}}" {% if type=='number' %}min="0" step="any"{% endif %}></label>{% endmacro %}
+{% macro select(name,label,items,attr="name",optional=false) %}<label class="form-label">{{ label }}<select class="form-select" name="{{name}}" {% if not optional %}required{% endif %}><option value="">Select {{label|lower}}</option>{% for item in items %}<option value="{{item.id}}">{{item|attr(attr)}}</option>{% endfor %}</select></label>{% endmacro %}
+{% macro button(action,text,tone="primary") %}<button class="btn btn-{{tone}}" name="action" value="{{action}}">{{text}}</button>{% endmacro %}
+{% macro title(section,text) %}<div class="page-header"><div><div class="eyebrow">{{section}}</div><h1>{{text}}</h1></div></div>{% endmacro %}
+{% macro empty(text) %}<p class="text-secondary my-3">{{text}}</p>{% endmacro %}

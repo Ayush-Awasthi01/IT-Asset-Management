@@ -5,6 +5,7 @@
   <div>
     <div class="eyebrow">Operations</div>
     <h1>Dashboard</h1>
+    <small class="text-secondary">Drag summary cards to reorder · Ctrl + K to search</small>
   </div>
   <form method="get" class="ms-auto d-flex gap-2"><select class="form-select" name="unit" aria-label="Business unit"><option value="">All permitted units</option>{% for u in units %}<option value="{{ u.id }}" {% if filters.get("unit")|int == u.id %}selected{% endif %}>{{ u.name }}</option>{% endfor %}</select><button class="btn btn-outline-primary">Apply</button></form>
   {% if current_user.has_permission("assets.manage") %}<a class="btn btn-primary" href="{{ url_for('workflows.create_assignment') }}"><i class="bi bi-person-check"></i> Assign Asset</a>{% endif %}
@@ -29,7 +30,7 @@
     ('Pending Returns', stats.pending_return_count, 'bi-arrow-return-left', 'danger')
   ] %}
   {% for label, value, icon, tone in cards %}
-    <div class="metric-card">
+    <div class="metric-card" draggable="true" data-metric="{{label}}">
       <div class="metric-icon text-{{ tone }}"><i class="bi {{ icon }}"></i></div>
       <div>
         <div class="metric-value">{{ value }}</div>

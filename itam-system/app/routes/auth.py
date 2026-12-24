@@ -1,4 +1,4 @@
-from flask import session
+from flask import current_app
 from app.limits import count_attempt
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
@@ -31,15 +31,8 @@ def login():
             or_(User.username == form.username.data, User.email == form.username.data)
         ).first()
         if user and user.check_password(form.password.data) and user.active:
-            session.clear()
-            session.permanent = True
-            if not user.session_key:
-                user.revoke_sessions()
-            login_user(user, remember=form.remember.data)
-            log_action("Login", "User", user.username, user=user)
-            db.session.commit()
-            flash("Signed in successfully.", "success")
-            return redirect(url_for("dashboard.index"))
+            from app.operations.identity import begin
+            return begin(user, form.remember.data)
         flash("Invalid credentials or inactive account.", "danger")
     return render_template("auth/login.html", form=form)
 
@@ -50,11 +43,13 @@ def password():
     if request.method == "POST":
         count_attempt(current_user.username)
         new = request.form.get("new", "")
-        if not current_user.check_password(request.form.get("current", "")):
+        if len(request.form.get("current",""))>256 or not current_user.check_password(request.form.get("current", "")):
             flash("Current password is incorrect.", "danger")
-        elif not 12 <= len(new) <= 128 or new != request.form.get("repeat") or current_user.check_password(new):
+        elif not current_app.config["PASSWORD_MIN"] <= len(new) <= 128 or new != request.form.get("repeat") or current_user.check_password(new):
             flash("Choose a different password and confirm both entries match.", "danger")
         else:
+            from app.operations.models import Device
+            Device.query.filter_by(user_id=current_user.id).update({"revoked":True})
             current_user.set_password(new)
             current_user.must_change_password = False
             log_action("Password changed", "User", current_user.id)
@@ -69,6 +64,8 @@ def password():
 @login_required
 def logout():
     username = current_user.username
+    from app.operations.models import Device
+    Device.query.filter_by(user_id=current_user.id).update({"revoked":True})
     current_user.revoke_sessions()
     log_action("Logout", "User", username)
     db.session.commit()

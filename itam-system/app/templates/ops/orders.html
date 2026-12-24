@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% import "ops/ui.html" as ui with context %}{% block title %}Purchases & approvals{% endblock %}{% block content %}
+{{ui.title("Procurement","Purchases & approvals")}}
+<section class="surface mb-4"><h2>Vendor directory</h2><form class="ops-form" method="post">{{ui.csrf()}}{{ui.input("name","Vendor name")}}{{ui.input("contact","Contact")}}{{ui.button("vendor","Register vendor")}}</form>
+{% for v in vendors %}{% set delivered=v.orders|selectattr('received')|list %}<div class="ops-line"><strong>{{v.name}}</strong>{{v.contact}} · {{delivered|length}} delivered · {{v.orders|selectattr("status","equalto","Approved")|list|length}} awaiting delivery
+{% set ns=namespace(late=0) %}{% for o in delivered if o.received>o.expected %}{% set ns.late=ns.late+1 %}{% endfor %} · {{ns.late}} late</div>{% endfor %}</section>
+<section class="surface mb-4"><h2>Submit for review</h2>
+<details class="ops-item"><summary>Purchase order</summary><form class="ops-form" method="post">{{ui.csrf()}}<input type="hidden" name="kind" value="Purchase">{{ui.select("vendor","Vendor",vendors)}}{{ui.input("quote","Quotation reference")}}{{ui.input("reason","Item and business need")}}{{ui.input("price","Unit price","number")}}{{ui.input("quantity","Quantity","number")}}{{ui.input("expected","Expected delivery","date")}}{{ui.button("submit","Request purchase")}}</form></details>
+{% for k in ["Allocation","Transfer","Disposal"] %}<details class="ops-item"><summary>{{k}}</summary><form class="ops-form" method="post">{{ui.csrf()}}<input type="hidden" name="kind" value="{{k}}">{{ui.select("asset","Asset",assets,"asset_id")}}{% if k!="Disposal" %}{{ui.select("employee","Recipient",employees,"full_name")}}{% endif %}{{ui.input("reason","Reason")}}{{ui.button("submit","Send for approval")}}</form></details>{% endfor %}</section>
+<section class="surface"><h2>Review queue</h2><p>Another authorized operator must decide. Approval applies the requested inventory change immediately.</p>
+{% for r in rows %}<details class="ops-item"><summary>{{r.kind}} #{{r.id}} · {{r.reason}} <span class="badge text-bg-secondary">{{r.status}}</span> · {{r.requester.full_name}}</summary>
+{% if r.vendor %}<p>{{r.vendor.name}} · {{r.quote}} · {{r.quantity}} × {{r.price}} = <strong>{{r.total}}</strong> · Due {{r.expected}} · Invoice {{r.invoice or 'pending'}}</p>{% else %}<p>{{r.asset.asset_id}} · {{r.employee.full_name if r.employee else r.kind}}</p>{% endif %}
+{% if r.approver %}<p>{{r.approver.full_name}} · {{r.decision}}</p>{% endif %}
+<form class="ops-form" method="post">{{ui.csrf()}}<input type="hidden" name="proposal" value="{{r.id}}">
+{% if r.status=="Pending" and r.requester_id!=current_user.id %}{{ui.input("decision","Decision note")}}{{ui.button("approve","Approve","success")}}{{ui.button("reject","Reject","outline-danger")}}
+{% elif r.status=="Approved" and r.vendor %}{{ui.input("invoice","Invoice reference")}}{{ui.button("receive","Confirm delivery")}}{% endif %}</form></details>
+{% else %}{{ui.empty("No requests submitted.")}}{% endfor %}</section>{% endblock %}

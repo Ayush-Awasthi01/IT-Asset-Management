@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% import "ops/ui.html" as ui with context %}{% block title %}My equipment{% endblock %}{% block content %}
+{{ui.title("Employee services","My equipment")}}
+<section class="surface mb-4"><div class="d-flex justify-content-between align-items-center"><h2>Current custody</h2><a class="btn btn-primary" href="/ops/tickets">Request support</a></div>
+{% for a in assignments %}<div class="ops-line"><strong>{{a.asset.asset_id}} · {{a.asset.brand or ''}} {{a.asset.model or ''}}</strong><span>{{a.asset.serial_number}}</span>Issued {{a.assignment_date}}
+{% if a.id in receipts %}Acknowledged {{receipts[a.id].date()}}{% else %}<form method="post">{{ui.csrf()}}<input type="hidden" name="assignment" value="{{a.id}}">{{ui.button("ack","Acknowledge receipt")}}</form>{% endif %}</div>
+{% else %}{{ui.empty("No current equipment. Contact IT if your account needs linking.")}}{% endfor %}</section>
+{% if users %}<section class="surface"><h2>Link a directory account</h2><p>For employee-only access, select the Employee role in Users. Saving replaces both links and ends existing sessions. Only enter a subject verified by your identity administrator.</p>
+<form class="ops-form" method="post">{{ui.csrf()}}{{ui.select("user","User",users,"username")}}{{ui.select("employee","Employee",employees,"full_name",true)}}<label>SSO provider<select class="form-select" name="provider"><option value="">No SSO</option><option value="google">Google</option><option value="entra">Entra ID</option></select></label>{{ui.input("subject","OIDC subject","text",false)}}{{ui.input("password","Your password","password")}}{{ui.button("link","Save links")}}</form>
+{% for p in profiles %}<div class="ops-line">{{p.user.username}} · {{p.employee.full_name if p.employee else "No employee"}} · {{p.provider or "Local only"}}</div>{% endfor %}</section>{% endif %}{% endblock %}

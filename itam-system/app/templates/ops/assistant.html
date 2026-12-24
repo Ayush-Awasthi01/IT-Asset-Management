@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% import "ops/ui.html" as ui with context %}{% block title %}Inventory assistant{% endblock %}{% block content %}
+{{ui.title("Decision support","Inventory assistant")}}
+<section class="surface mb-4"><h2>Ask about your inventory</h2><p>Choose a question or type your own. Answers use your permitted records. Questions can be classified locally. No records are sent to the model.</p>
+<form method="post">{{ui.csrf()}}<div class="d-flex gap-2"><input name="question" maxlength="240" class="form-control" value="{{question}}" placeholder="Which laptops have warranties expiring next month?" aria-label="Question" required><button class="btn btn-primary">Ask</button></div>
+<div class="d-flex flex-wrap gap-2 mt-3">{% for q in ['Overdue returns','Available laptops','Devices under repair','Replacement candidates','Expiring warranties'] %}<button class="btn btn-outline-secondary btn-sm" type="button" data-question="{{q}}">{{q}}</button>{% endfor %}</div></form></section>
+{% if answer %}<section class="surface"><div class="eyebrow">{{engine}} · Read only</div><h2>{{answer}} · {{result|length}}</h2>
+{% for a,detail in result %}<div class="ops-line"><a href="/assets/{{a.id}}">{{a.asset_id}}</a>{{a.brand or ''}} {{a.model or ''}} · {{detail}}</div>{% endfor %}</section>{% endif %}{% endblock %}

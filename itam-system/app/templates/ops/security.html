@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Security center{% endblock %}{% block content %}
+<div class="page-header"><div><div class="eyebrow">Account protection</div><h1>Security center</h1></div><a href="/password" class="btn btn-outline-primary">Change password</a></div>
+<div class="row g-4"><div class="col-lg-5"><section class="surface"><h2>Authenticator app</h2>
+<p>{{ "Enabled. Enter the current code to turn off two-step verification." if p.factor else "Use a time-based code in addition to your password." }}</p>
+{% if qr %}<p>Scan with your authenticator. Keep a secure backup of the authenticator before you continue.</p><img class="img-fluid" alt="Authenticator setup code" src="data:image/png;base64,{{qr}}">{% endif %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Current password<input class="form-control" type="password" autocomplete="current-password" name="password" required></label>
+{% if qr or p.factor %}<label>Six-digit code<input class="form-control" name="code" required inputmode="numeric" pattern="[0-9]{6}"></label>{% endif %}
+<button class="btn btn-primary mt-3 d-block" name="action" value="{{ 'disable' if p.factor else 'enable' if qr else 'setup' }}">{{ 'Disable MFA' if p.factor else 'Confirm enrollment' if qr else 'Set up MFA' }}</button></form></section></div>
+<div class="col-lg-7"><section class="surface"><h2>Active sessions</h2><p class="text-secondary">Times shown in UTC. Signing out ends all sessions.</p>
+{% for d in devices %}<div class="border-top py-3"><strong>{{ d.ip }} · {{ d.created.strftime('%d %b %H:%M') }}</strong> {% if d.token == session.device %}<span class="badge text-bg-primary">This device</span>{% endif %}<div class="text-break small">{{ d.agent }}</div>
+<form method="post" class="d-flex gap-2 mt-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="device" value="{{ d.id }}"><input class="form-control" type="password" name="password" placeholder="Current password" aria-label="Current password" required><button class="btn btn-outline-danger" name="action" value="revoke">Revoke</button></form></div>{% endfor %}</section></div></div>{% endblock %}

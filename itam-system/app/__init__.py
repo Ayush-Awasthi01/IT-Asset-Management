@@ -43,6 +43,8 @@ def create_app(config_object=None):
         user = db.session.get(User, int(identity))
         return user if user and user.active and user.session_key and compare_digest(user.session_key, key) else None
 
+    from .operations import setup
+    setup(app)
     register_blueprints(app)
     register_error_handlers(app)
     register_cli(app)

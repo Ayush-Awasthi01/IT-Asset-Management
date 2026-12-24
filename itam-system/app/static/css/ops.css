@@ -1,0 +1,22 @@
+.nav-group{margin:20px 12px 6px;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-soft)}
+.content h2{font-size:1.1rem;font-weight:700;letter-spacing:-.02em;margin:4px 0 16px}
+.ops-form,.ops-line{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:12px 0}
+.ops-form label{flex:1 1 155px;margin:0;min-width:0;font-weight:600;color:var(--ink-soft);font-size:13px}
+.ops-form label :is(input,select,textarea){margin-top:6px}
+.ops-form :is(.btn,input,select){min-height:42px}
+.ops-line,.ops-item{padding:16px 0;border-top:1px solid var(--line);align-items:center;overflow-wrap:anywhere}
+.ops-item summary{font-weight:600;line-height:1.8}
+.ops-item[open] summary{margin-bottom:16px}
+.ops-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.ops-metrics section{border-radius:16px;padding:24px;color:#fff;background:linear-gradient(125deg,#142d54,#174b83)}
+.ops-metrics strong{display:block;font-size:1.7rem;font-weight:700;letter-spacing:-.04em}
+.ops-metrics section:nth-child(2){background:linear-gradient(125deg,#104853,#08645f)}
+.ops-metrics section:last-child{background:linear-gradient(125deg,#352c71,#5147a8)}
+.metric-card[draggable]{cursor:grab}
+[data-bs-theme=dark]{--ink:#f1f5ff;--ink-soft:#c0cde4;--muted:#a6b6cd;--bg:#0c1524;--surface:#152238;--surface-2:#1a2b44;--line:#31425e;--line-soft:#24364f;--brand:#94b6ff;--brand-soft:#203554;--brand-dark:#adcbff;--bs-body-bg:#101b2c;--bs-body-color:#f0f4ff}
+[data-bs-theme=dark] :is(.surface,.metric-card,.app-topbar,.sidebar,.timeline-card,.dropdown-menu){background:var(--surface);color:var(--ink)}
+[data-bs-theme=dark] :is(.metric-label,.surface-title,.page-header h1,.nav-link,.brand,.profile-btn,.icon-btn,.global-search input,.search-control input){color:var(--ink)}
+[data-bs-theme=dark] :is(.global-search,.search-control,.global-search input,.search-control input){background:var(--surface-2)}
+[data-bs-theme=dark] .btn-primary{background:#2255bc;border-color:#366eda;color:white}
+@media(max-width:650px){.ops-form>*{width:100%}.ops-form label{flex-basis:100%}.ops-line{gap:8px}.page-header{flex-wrap:wrap}.content{padding-inline:14px}}
+@media print{.ops-form,.btn{display:none!important}}

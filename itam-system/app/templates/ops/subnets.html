@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "ops/ui.html" as ui with context %}{% block title %}Network ranges{% endblock %}{% block content %}
+{{ui.title("IP address management","Subnets & VLANs")}}
+<section class="surface mb-4"><p>Record network ranges and optional DHCP pools. <a href="/network/">Review IP conflicts</a></p>
+<form class="ops-form" method="post">{{ui.csrf()}}{{ui.select("unit","Unit",units)}}{{ui.input("cidr","CIDR network")}}{{ui.input("vlan","VLAN","number")}}{{ui.input("start","DHCP start","text",false)}}{{ui.input("end","DHCP end","text",false)}}{{ui.button("create","Add subnet")}}</form></section>
+<section class="surface">{% for s,members,size in summary %}<details class="ops-item"><summary>{{s.unit.name}} · {{s.cidr}} · VLAN {{s.vlan}} · {{members|length}} devices / {{size}} addresses</summary>
+<p>DHCP pool · {{s.start or 'None'}} — {{s.end or ''}}</p>{% for a,dynamic in members %}<div class="ops-line">{{a.ip_address}} <a href="/assets/{{a.id}}">{{a.asset_id}}</a> {{'Inside DHCP pool' if dynamic else 'Outside pool'}}</div>{% endfor %}
+<form method="post">{{ui.csrf()}}<input type="hidden" name="segment" value="{{s.id}}">{{ui.button("delete","Remove network record","outline-danger")}}</form></details>{% endfor %}
+<h2 class="mt-3">Outside recorded networks · {{outside|length}}</h2>{% for a in outside %}<div class="ops-line"><a href="/assets/{{a.id}}">{{a.asset_id}}</a>{{a.ip_address}}</div>{% endfor %}</section>{% endblock %}

@@ -75,7 +75,8 @@ def create():
 @permissions_any("assets.view", "assets.manage")
 def detail(asset_id):
     asset = Asset.query.filter_by(id=asset_id, is_deleted=False).first_or_404()
-    return render_template("assets/detail.html", asset=asset)
+    from app.operations.models import Coverage
+    return render_template("assets/detail.html", asset=asset,coverage=Coverage.query.filter_by(asset_id=asset.id).first())
 
 
 @bp.route("/<int:asset_id>/edit", methods=["GET", "POST"])

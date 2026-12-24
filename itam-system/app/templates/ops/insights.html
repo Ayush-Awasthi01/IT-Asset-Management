@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% import "ops/ui.html" as ui with context %}{% block title %}Planning{% endblock %}{% block content %}
+{{ui.title("Executive analytics","Costs & replacements")}}
+<div class="ops-metrics">{% for label,n in [('Utilization',usage|string+'%'),('Book value',book),('Replacement estimate',budget)] %}<section><small>{{label}}</small><strong>{{n}}</strong></section>{% endfor %}</div>
+<section class="surface mb-4"><h2>Department spending</h2><div class="table-responsive"><table class="table"><thead><tr><th>Department</th><th>Assets</th><th>Purchase cost</th><th>Repairs</th></tr></thead><tbody>{% for name,totals in departments.items() %}<tr><td>{{name}}</td>{% for n in totals %}<td>{{n}}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></section>
+<section class="surface mb-4"><h2>Maintenance forecast · next 90 days</h2>
+{% if eligible %}<p>Estimated repair events: <strong>{{projection}}</strong> across {{eligible}} devices.</p>{% else %}<p>Not enough dated inventory for a forecast.</p>{% endif %}
+<small>This estimate extends each device’s historical repair rate over the next quarter. It uses up to two years of records and excludes assets less than 90 days old or without purchase dates. It assumes complete records and a constant rate.</small></section>
+<section class="surface"><div class="d-flex justify-content-between"><h2>Lifecycle planning</h2><button class="btn btn-outline-secondary no-print" data-print>Print</button></div>
+<p>Five-year straight-line depreciation with no residual value. Replacement estimates use original cost where known. Review flags use age, two or more repairs in a year or lifetime repair costs of 50% of purchase price.</p>
+<div class="table-responsive"><table class="table data-table"><thead><tr><th>Asset</th><th>Age (months)</th><th>Book value</th><th>Repairs (12 mo)</th><th>90-day estimate</th><th>Repair spend</th><th>Review reason</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/assets/{{r.asset.id}}">{{r.asset.asset_id}}</a></td><td>{{r.months if r.months!=none else '—'}}</td><td>{{r.book if r.book!=none else '—'}}</td><td>{{r.recent}}</td><td>{{r.forecast if r.forecast!=none else '—'}}</td><td>{{r.repairs}}</td><td>{{r.reasons|join(', ') or '—'}}</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
