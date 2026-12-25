@@ -34,3 +34,13 @@ Use python scripts/backup.py with the preview schema-owner file and a separate F
 ## Release validation
 
 The local regression suite passed 67 tests with two warnings. PostgreSQL upgrade, schema comparison, CSRF sign-in, ticket and license writes, ten module pages and rollback passed on a disposable database. The pre-upgrade encrypted backup restored into a new database with matching counts across 24 tables. The local model returned the correct warranty topic for a sample question. Public HTTPS checks confirmed health, login, static assets and protected redirects. Device camera behavior, multi-provider SSO, browser appearance across devices, load, concurrency at scale, SMTP, remote CI and uptime were not certified. See SECURITY-REVIEW.md for residual risks.
+
+## Cloud deployment
+
+Use release/assetops, root itam-system, a free Python web service and a dedicated Neon PostgreSQL database. Disable auto-deploy and review changes before each release. Build with pip install -r requirements.txt and start with gunicorn --workers 1 --threads 3 --timeout 90 --bind 0.0.0.0:$PORT cloud:app. Check /live for process health. Use /health via Cloudflare to check database availability.
+
+Set FLASK_ENV=production and PUBLIC_ORIGIN to the canonical HTTPS Worker URL. Use environment secrets for DATABASE_URL (restricted role only), MFA_ENCRYPTION_KEY, AUDIT_SIGNING_KEY, SECRET_KEY and EDGE_SECRET. Retain the original MFA and audit keys with the migrated data. Never put owner credentials on Render. Keep encrypted key escrow outside the repository.
+
+Run node edge/test.mjs before publishing. In edge, use wrangler secret put EDGE_SECRET and wrangler deploy --var ORIGIN:https://YOUR-SERVICE.onrender.com. Validate HTTPS login, database health, cookie attributes, protected redirects and direct origin denial. The Worker schedules in-app reminders every six hours UTC. Check invocation logs after rollout. Provider quotas and cold starts can interrupt requests. Local preview changes after migration are separate from cloud data.
+
+To isolate the service, deploy the Worker without ORIGIN. Restore a prior compatible Render build and Worker version together. For incompatible schema changes restore a verified backup to a separate database and compare counts before switching. Never downgrade the live database in place.

@@ -93,3 +93,15 @@ This review covers the active Flask source, dependency manifests, preview config
 ## Change inventory
 
 Login and network UI changes are in app/templates, app/static, app/network.py, app/forms and app/routes. Security changes span app/__init__.py, app/security.py, app/limits.py, app/models, app/services/imports.py, app/utils/files.py, config.py, preview.py, requirements.txt and migrations/versions/c431_security.py. Tests live in tests/test_security_network.py. Run git diff --name-only 906c672..HEAD to enumerate every modified file, including vendored libraries, licenses, workflow and documentation.
+
+## Cloud release addendum
+
+| Evidence | Result and impact | Recommendation |
+| --- | --- | --- |
+| app/origin.py lines 8-35 and edge/worker.mjs lines 11-37 | Passed local origin checks. Key disclosure could allow impersonating the edge, a high risk. | Restrict service administration and rotate both copies together after exposure. |
+| edge/worker.mjs lines 2-10 and cloud.py lines 12-18 | Local reminder handler checks passed. A sleeping instance can delay alerts, a medium risk. | Monitor scheduled events and check in-app notices. |
+| app/security.py lines 17-42 and 95-98 | Hosted runtime can read users but cannot create schema objects, delete audit logs, update seals or change the migration version. Unit restrictions remain application enforced. Unrestricted SQL could expose other units, a high risk for shared tenancy. | Keep one database per organization and review raw SQL. Add database policies before sharing across tenants. |
+| scripts/backup.py lines 16-40 | Encrypted snapshot restored. All 38 table counts and row digests matched. Loss of changes after provider retention expires remains a high risk. | Schedule independent encrypted exports and rehearse recovery. |
+| requirements.txt line 13 | Pillow 13.0.0 advisory CVE-2026-137940 remains open. No fixed release reported. No application ImageMath call found. | Track the advisory and retest a patched release when available. |
+
+Local validation covered 68 pytest cases with two warnings, Worker tests with a mock upstream, PostgreSQL upgrade, schema check, login, ticket and license writes, ten operations views, twenty login requests across four clients and isolated rollback. This does not establish production capacity, mail delivery, external identity integration or independent security certification.
